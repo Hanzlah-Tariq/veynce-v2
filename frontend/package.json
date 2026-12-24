@@ -14,19 +14,29 @@
     "format": "biome check --write .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "e2e": "playwright test",
     "openapi": "uv run --directory ../backend python -c 'import json; from app.main import app; print(json.dumps(app.openapi()))' > openapi.json",
     "gen:api": "pnpm run openapi && openapi-typescript openapi.json -o src/api/schema.d.ts",
     "check:api": "pnpm run gen:api --check"
   },
   "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
     "@tanstack/react-query": "^5.108.9",
     "@tanstack/react-router": "^1.171.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.96.0",
     "openapi-fetch": "^0.17.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.12",
@@ -35,6 +45,7 @@
     "@vitejs/plugin-react": "^6.4.0",
     "jsdom": "^31.3.0",
     "openapi-typescript": "^7.13.0",
+    "tailwindcss": "^4.3.5",
     "typescript": "~5.9.3",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"

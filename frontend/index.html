@@ -3,7 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Veynce</title>
+    <title>Check your tenancy agreement – Veynce</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      // Set the theme before the first paint. With no saved choice, follow the device.
+      let theme;
+      try {
+        theme = localStorage.getItem("theme");
+      } catch {}
+      document.documentElement.classList.toggle(
+        "dark",
+        theme
+          ? theme === "dark"
+          : matchMedia("(prefers-color-scheme: dark)").matches,
+      );
+    </script>
   </head>
   <body>
     <div id="root"></div>

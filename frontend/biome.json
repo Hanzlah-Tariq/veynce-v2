@@ -3,5 +3,6 @@
   "files": {
     "includes": ["**", "!dist", "!openapi.json", "!src/api/schema.d.ts"]
   },
-  "formatter": { "indentStyle": "space" }
+  "formatter": { "indentStyle": "space" },
+  "css": { "parser": { "tailwindDirectives": true } }
 }

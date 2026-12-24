@@ -22,6 +22,7 @@ function open(path: string) {
 
 beforeEach(() => {
   vi.stubGlobal("scrollTo", vi.fn());
+  vi.stubGlobal("matchMedia", () => new EventTarget());
   vi.stubGlobal(
     "fetch",
     vi.fn(async () =>
@@ -36,7 +37,7 @@ afterEach(() => {
 });
 
 test.each([
-  ["/", "Home"],
+  ["/", "Check your tenancy agreement against 5 renting rules"],
   ["/start/1", "Eligibility question"],
   ["/start/4", "Eligibility question"],
   ["/start/not-suitable?reason=lodger", "Not suitable"],
@@ -67,6 +68,6 @@ test.each([
 test("Home shows the date from /api/status", async () => {
   open("/");
   expect(
-    await screen.findByText("Rules last checked on 2 January 2026"),
+    await screen.findByText(/Rules last checked on 2 January 2026\.$/),
   ).toBeTruthy();
 });

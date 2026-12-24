@@ -56,6 +56,7 @@ The full lists are in the SRS (Tech stack) and the high-level design (Components
 | Fix lint and format | `frontend/` | `pnpm format` |
 | Types | `frontend/` | `pnpm typecheck` |
 | Tests | `frontend/` | `pnpm test` |
+| Browser and accessibility tests | `frontend/` | `pnpm e2e` (once before: `pnpm exec playwright install chromium`) |
 | Build | `frontend/` | `pnpm build` |
 | Generate the API types | `frontend/` | `pnpm gen:api` (after any endpoint or model change) |
 | Check the API types are current | `frontend/` | `pnpm check:api` |
@@ -141,7 +142,7 @@ Read: Rule specs (How each spec works; R1; R2a; R6; R9; R12; Sources). SRS (B. R
 
 **Done when:** every test from the rule specs passes, and the API returns the full example report.
 
-### [ ] Step 3: Design tokens and shared UI
+### [x] Step 3: Design tokens and shared UI
 
 Read: Design spec (Design tokens; Components and states; Accessibility checklist; Logo; Header, footer and disclaimer). UI document (App shell; Shared UI parts; Home; Other routes). Canvas (States page; 01; 15; 16).
 

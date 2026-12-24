@@ -2,7 +2,7 @@
 
 A free, open-source web app for private renters in England. Choose your tenancy agreement (PDF) and see which clauses are affected by the Renters' Rights Act, or ask a question in plain English. It gives information, not legal advice.
 
-The app is being built in steps. So far it has every route as an empty page, and an API with the 5 rules and a full example report. No AI is connected yet.
+The app is being built in steps. So far it has the design tokens, the shared parts, and the Home, Report a problem and Page not found screens, plus an API with the 5 rules and a full example report. The other screens are still empty, and no AI is connected yet.
 
 ## Start it
 
@@ -45,9 +45,19 @@ pnpm check:api
 pnpm typecheck
 pnpm test
 pnpm build
+pnpm exec playwright install chromium
+pnpm e2e
 ```
 
+`pnpm e2e` opens every screen in a real browser, in light and dark, at 1440, 768 and 390 px, and checks accessibility with axe. The browser needs installing only once.
+
 The frontend's API types are generated from the backend. After changing an endpoint or model, run `pnpm gen:api` in `frontend/`.
+
+## The design
+
+The design tokens are in `frontend/src/theme/`, and the shared parts are in `frontend/src/ui/`. While the app runs, http://localhost:5173/states.html shows every shared part in every state. Add `?dark` for dark mode. This page is not part of the built app.
+
+The contact address for "Contact" and "Email us" is set in `frontend/src/features/layout/contact.ts`. It is empty for now, so the email opens with no recipient.
 
 ## The rules and the example report
 

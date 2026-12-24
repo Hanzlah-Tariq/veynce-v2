@@ -1,0 +1,198 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/source-serif-4/opsz.css";
+@import "./tokens.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+/* A phone on its side or 400% zoom: nothing may stick to the screen. */
+@custom-variant short (@media (max-height: 500px));
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 84px; /* so the sticky header never covers what has focus */
+
+    &.dark {
+      color-scheme: dark;
+    }
+
+    @media (max-height: 500px) {
+      scroll-padding-top: 0;
+    }
+  }
+
+  body {
+    @apply body bg-bg text-text antialiased wrap-break-word;
+  }
+
+  :focus-visible {
+    @apply focus-ring;
+  }
+
+  button:not(:disabled),
+  label:has(input) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      /* biome-ignore lint/complexity/noImportantStyles: must beat every class */
+      animation: none !important;
+      /* biome-ignore lint/complexity/noImportantStyles: must beat every class */
+      transition: none !important;
+    }
+  }
+}
+
+@utility focus-ring {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-focus-inner);
+}
+
+@utility shadow-elevation-1 {
+  box-shadow: var(--shadow-elevation-1);
+}
+@utility shadow-elevation-2 {
+  box-shadow: var(--shadow-elevation-2);
+}
+@utility shadow-paper {
+  box-shadow: var(--shadow-paper);
+}
+
+/* A 44 px tap area around something smaller. */
+@utility hit-44 {
+  position: relative;
+
+  &::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    min-width: 44px;
+    height: 100%;
+    min-height: 44px;
+    content: "";
+    transform: translate(-50%, -50%);
+  }
+}
+
+@utility page-width {
+  @apply mx-auto w-full max-w-[1200px] px-8 max-sm:px-4;
+}
+
+@utility narrow-width {
+  @apply mx-auto w-full max-w-[680px];
+}
+
+/* Text styles, named as in the design spec. */
+@utility serif-heading {
+  color: var(--color-heading);
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-weight: 500;
+}
+
+@utility display {
+  @apply serif-heading text-balance;
+  font-size: 46px;
+  line-height: 52px;
+  letter-spacing: -0.018em;
+
+  @media (width <= 600px) {
+    font-size: 34px;
+    line-height: 40px;
+  }
+}
+
+@utility h1 {
+  @apply serif-heading;
+  font-size: 34px;
+  line-height: 42px;
+  letter-spacing: -0.014em;
+
+  @media (width <= 600px) {
+    font-size: 28px;
+    line-height: 34px;
+  }
+}
+
+@utility h2 {
+  @apply serif-heading;
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -0.01em;
+
+  @media (width <= 600px) {
+    font-size: 25px;
+    line-height: 32px;
+  }
+}
+
+@utility verdict-title {
+  @apply serif-heading;
+  font-size: 24px;
+  line-height: 32px;
+
+  @media (width <= 600px) {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+
+@utility h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+
+  @media (width <= 600px) {
+    font-size: 19px;
+  }
+}
+
+@utility finding-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+@utility lead {
+  color: var(--color-text-secondary);
+  font-size: 18px;
+  line-height: 28px;
+
+  @media (width <= 600px) {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+@utility body {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@utility small {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@utility caption {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+@utility quote {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 28px;
+
+  @media (width <= 600px) {
+    font-size: 16px;
+    line-height: 26px;
+  }
+}

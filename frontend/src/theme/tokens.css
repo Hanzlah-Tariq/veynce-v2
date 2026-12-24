@@ -1,0 +1,190 @@
+/* The design tokens, with the names and values of the design canvas.
+   Tailwind makes the classes from them: --color-brand gives bg-brand, text-brand and border-brand. */
+@theme static {
+  --color-*: initial; /* no colours except the ones below */
+
+  /* Logo, main button, links, selected cards */
+  --color-brand: #18305c;
+  --color-brand-hover: #274a86;
+  --color-brand-tint: #eef2f9;
+  --color-on-brand: #ffffff;
+
+  /* Page, cards, quiet areas */
+  --color-bg: #fbfaf7;
+  --color-surface: #ffffff;
+  --color-bg-subtle: #f5f3ee;
+
+  /* Headings, body, hints, placeholders */
+  --color-heading: #18305c;
+  --color-text: #14203a;
+  --color-text-secondary: #4b566b;
+  --color-text-muted: #616b7f;
+
+  /* Dividers, input borders */
+  --color-border: #e7e4dc;
+  --color-border-input: #7d8698;
+
+  /* Keyboard focus ring */
+  --color-focus: #2f6bde;
+  --color-focus-inner: #ffffff;
+
+  /* Errors and “Likely not allowed” */
+  --color-status-critical: #b42318;
+  --color-status-critical-bg: #fef3f2;
+  --color-status-critical-line: #f4b8b1;
+  --color-on-critical: #ffffff;
+
+  /* Warnings and “Check this” */
+  --color-status-warning: #93370d;
+  --color-status-warning-bg: #fffaeb;
+  --color-status-warning-line: #f0c97a;
+  --color-on-warning: #ffffff;
+
+  /* “Looks fine” */
+  --color-status-success: #3b7d23;
+  --color-status-success-bg: #f1f8ec;
+  --color-status-success-line: #b4da9f;
+  --color-on-success: #ffffff;
+
+  /* “Not checked” */
+  --color-status-none: #4b566b;
+  --color-status-none-bg: #f0efeb;
+  --color-status-none-line: #d6d3cb;
+  --color-on-none: #ffffff;
+
+  /* Disabled controls */
+  --color-disabled-bg: #f5f3ee;
+  --color-disabled-text: #616b7f;
+  --color-disabled-border: #d6d3cb;
+
+  /* Behind dialogs and sheets */
+  --color-scrim: rgba(12, 20, 38, 0.55);
+
+  /* Privacy panels and the drop zone border, nothing else */
+  --color-secure-bg: #eaf0fa;
+  --color-secure-line: #bccbe6;
+  --color-secure-edge: #5f7ab0;
+
+  /* Highlights on the PDF */
+  --color-highlight-critical: rgba(217, 45, 32, 0.16);
+  --color-highlight-critical-line: #d92d20;
+  --color-highlight-warning: rgba(247, 144, 9, 0.2);
+  --color-highlight-warning-line: #b54708;
+  --color-highlight-success: rgba(59, 125, 35, 0.14);
+  --color-highlight-success-line: #3b7d23;
+  --color-highlight-found: rgba(47, 107, 222, 0.13);
+  --color-highlight-found-line: #2f6bde;
+
+  /* The PDF page: white in both modes */
+  --color-paper-frame: #e7e4dc;
+  --color-paper: #ffffff;
+  --color-paper-text: #14203a;
+  --color-paper-muted: #616b7f;
+  --color-paper-active: #18305c;
+
+  /* Labels on the PDF page */
+  --color-paper-critical: #b42318;
+  --color-paper-critical-bg: #fef3f2;
+  --color-paper-warning: #93370d;
+  --color-paper-warning-bg: #fffaeb;
+  --color-paper-success: #3b7d23;
+  --color-paper-success-bg: #f1f8ec;
+  --color-paper-none: #4b566b;
+  --color-paper-none-bg: #f0efeb;
+
+  /* Layer order */
+  --z-sticky: 20;
+  --z-tabs: 30;
+  --z-header: 40;
+  --z-skip-link: 50;
+  --z-overlay: 60;
+  --z-toast: 70;
+
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;
+
+  /* The layout changes at two widths: phone up to 600 px, one column up to 1023 px. */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 601px;
+  --breakpoint-lg: 1024px;
+}
+
+/* Not in @theme: Tailwind would copy the light values into its shadow classes. */
+:root {
+  /* Depth */
+  --shadow-elevation-1: 0 1px 2px rgba(24, 48, 92, 0.06);
+  --shadow-elevation-2:
+    0 1px 2px rgba(24, 48, 92, 0.05), 0 12px 32px rgba(24, 48, 92, 0.1);
+  --shadow-paper: 0 1px 3px rgba(24, 48, 92, 0.12);
+}
+
+.dark {
+  /* Logo, main button, links, selected cards */
+  --color-brand: #d3dff6;
+  --color-brand-hover: #b4c7ec;
+  --color-brand-tint: #1d2a42;
+  --color-on-brand: #0c1424;
+
+  /* Page, cards, quiet areas */
+  --color-bg: #0b111c;
+  --color-surface: #121a29;
+  --color-bg-subtle: #1a2436;
+
+  /* Headings, body, hints, placeholders */
+  --color-heading: #eef2fa;
+  --color-text: #eef2fa;
+  --color-text-secondary: #b3becf;
+  --color-text-muted: #8d99ae;
+
+  /* Dividers, input borders */
+  --color-border: #28354b;
+  --color-border-input: #7f8ba1;
+
+  /* Keyboard focus ring */
+  --color-focus: #9db8ff;
+  --color-focus-inner: #0b111c;
+
+  /* Errors and “Likely not allowed” */
+  --color-status-critical: #fda29b;
+  --color-status-critical-bg: #3a1714;
+  --color-status-critical-line: #7a2e27;
+  --color-on-critical: #0c1424;
+
+  /* Warnings and “Check this” */
+  --color-status-warning: #fec84b;
+  --color-status-warning-bg: #3a2a0b;
+  --color-status-warning-line: #7a5a12;
+  --color-on-warning: #0c1424;
+
+  /* “Looks fine” */
+  --color-status-success: #a3d977;
+  --color-status-success-bg: #17290f;
+  --color-status-success-line: #3e6b22;
+  --color-on-success: #0c1424;
+
+  /* “Not checked” */
+  --color-status-none: #cfd4dd;
+  --color-status-none-bg: #282d36;
+  --color-status-none-line: #434a56;
+  --color-on-none: #0c1424;
+
+  /* Disabled controls */
+  --color-disabled-bg: #1a2436;
+  --color-disabled-text: #8d99ae;
+  --color-disabled-border: #434a56;
+
+  /* Behind dialogs and sheets */
+  --color-scrim: rgba(0, 0, 0, 0.7);
+
+  /* Privacy panels and the drop zone border, nothing else */
+  --color-secure-bg: #17243c;
+  --color-secure-line: #34486d;
+  --color-secure-edge: #6f86b5;
+
+  /* The PDF page: white in both modes */
+  --color-paper-frame: #28354b;
+
+  /* Depth */
+  --shadow-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-elevation-2: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
