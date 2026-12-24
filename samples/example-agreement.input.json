@@ -1,0 +1,166 @@
+{
+  "today": "2026-12-23",
+  "clauses": [
+    {
+      "ref": "1.1",
+      "topic": "Start of the tenancy",
+      "page": 1,
+      "text": "The tenancy begins on 1 February 2027 and continues from month to month."
+    },
+    {
+      "ref": "1.2",
+      "topic": "The property",
+      "page": 1,
+      "text": "The property is the dwelling at Flat 2, 14 Sample Street, Exampleton, VX1 2AB."
+    },
+    {
+      "ref": "3.1",
+      "topic": "Rent",
+      "page": 2,
+      "text": "The rent is £1,200 per calendar month, payable on the 1st of each month."
+    },
+    {
+      "ref": "3.2",
+      "topic": "Rent in advance",
+      "page": 2,
+      "text": "On signing, the Tenant shall pay £2,400, being the first two months’ rent."
+    },
+    {
+      "ref": "3.3",
+      "topic": "How you pay rent",
+      "page": 2,
+      "text": "Rent shall be paid by standing order to the account notified by the Landlord."
+    },
+    {
+      "ref": "3.4",
+      "topic": "Bills",
+      "page": 2,
+      "text": "The rent includes water charges but not council tax, gas or electricity."
+    },
+    {
+      "ref": "3.5",
+      "topic": "Rent increase",
+      "page": 2,
+      "text": "The Landlord may increase the rent annually by giving notice to the Tenant."
+    },
+    {
+      "ref": "3.6",
+      "topic": "Late rent interest",
+      "page": 2,
+      "text": "If rent is more than 14 days late, interest is payable at 3% above the Bank of England base rate."
+    },
+    {
+      "ref": "4.1",
+      "topic": "Deposit",
+      "page": 3,
+      "text": "The Tenant shall pay a deposit of £1,500 (one thousand five hundred pounds) on or before the signing of this Agreement."
+    },
+    {
+      "ref": "4.2",
+      "topic": "Deposit protection",
+      "page": 3,
+      "text": "The Landlord will protect the deposit with an authorised tenancy deposit scheme and give the Tenant the prescribed information within 30 days of receiving it."
+    },
+    {
+      "ref": "4.3",
+      "topic": "Deposit return",
+      "page": 3,
+      "text": "At the end of the tenancy the deposit will be returned, less any amounts agreed between the parties or decided by the scheme."
+    },
+    {
+      "ref": "5.1",
+      "topic": "Use of the property",
+      "page": 3,
+      "text": "The Tenant shall use the property as a private home only."
+    },
+    {
+      "ref": "5.2",
+      "topic": "Pets",
+      "page": 3,
+      "text": "The Tenant shall not keep any pet without the Landlord’s written consent."
+    },
+    {
+      "ref": "5.3",
+      "topic": "Repairs",
+      "page": 4,
+      "text": "The Tenant shall tell the Landlord promptly about any repair the property needs."
+    },
+    {
+      "ref": "5.4",
+      "topic": "Garden",
+      "page": 4,
+      "text": "The Tenant shall keep the garden tidy."
+    },
+    {
+      "ref": "5.5",
+      "topic": "Guests",
+      "page": 4,
+      "text": "The Tenant may have guests to stay for short visits."
+    },
+    {
+      "ref": "5.6",
+      "topic": "Keys",
+      "page": 4,
+      "text": "The Tenant shall return all keys to the Landlord at the end of the tenancy."
+    },
+    {
+      "ref": "5.7",
+      "topic": "Inventory",
+      "page": 4,
+      "text": "The inventory attached to this Agreement lists the contents of the property and their condition."
+    }
+  ],
+  "answers": {
+    "in_england": "yes",
+    "landlord": "private",
+    "main_home": "yes",
+    "signed": false
+  },
+  "facts": {
+    "signing_date": null,
+    "start_date": "2027-02-01",
+    "rent": "1200.00",
+    "rent_frequency": "monthly",
+    "deposit": "1500.00",
+    "deposit_paid_on": null,
+    "last_rise": "none"
+  },
+  "readings": [
+    {
+      "topic": "rent_period",
+      "clause": "3.1",
+      "words": "per calendar month",
+      "months": 1
+    },
+    {
+      "topic": "upfront_rent",
+      "clause": "3.2",
+      "words": "On signing, the Tenant shall pay £2,400",
+      "due": "before_start",
+      "amount": "2400.00",
+      "months": "2"
+    },
+    {
+      "topic": "rent_increase",
+      "clause": "3.5",
+      "words": "annually by giving notice",
+      "months_between_rises": 12
+    },
+    {
+      "topic": "deposit",
+      "clause": "4.1",
+      "words": "a deposit of £1,500",
+      "states_amount": true
+    },
+    {
+      "topic": "deposit",
+      "clause": "4.2",
+      "words": "protect the deposit with an authorised tenancy deposit scheme",
+      "protection": "protected"
+    }
+  ],
+  "explanations": {
+    "r9-4.1": "A deposit can be at most 5 weeks’ rent when the yearly rent is under £50,000. Anything above that is likely not allowed.",
+    "r2a-3.2": "Between signing and the start date, a landlord can only ask for the first month’s rent."
+  }
+}

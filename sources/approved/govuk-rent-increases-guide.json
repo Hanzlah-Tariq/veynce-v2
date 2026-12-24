@@ -1,0 +1,32 @@
+{
+  "id": "govuk-rent-increases-guide",
+  "title": "Assured periodic tenancies: a guide for landlords, Rent increases",
+  "url": "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/rent-increases",
+  "site": "GOV.UK",
+  "level": "guidance",
+  "updated": null,
+  "fetched": "2026-12-24",
+  "sha256": "8e789ada9a87da7b8f123af84467a6a1276de6bbd63355d877f726a805ab949f",
+  "paragraphs": [
+    {
+      "id": "once-a-year",
+      "text": "You can only increase the rent once a year. You will not be able to increase the rent in the first year of the tenancy."
+    },
+    {
+      "id": "form-4a",
+      "text": "You will need to complete form 4A: Landlord’s notice proposing a new rent. The form includes guidance on how to use it to tell your tenant you’re increasing the rent."
+    },
+    {
+      "id": "tribunal",
+      "text": "If your tenant thinks the rent increase is higher than the ‘open market rent’ they can ask the First-tier Tribunal (FTT) to decide what the new rent should be. The open market rent is the rent that you would expect to receive if you were to relet the property on the open market."
+    },
+    {
+      "id": "a-year-after-the-last",
+      "text": "You cannot increase the rent until at least a year after the last increase took effect, even if the last increase took effect before 1 May 2026. This applies if you either: increased the rent by giving your tenant notice using form 4; used a rent review clause in the tenancy agreement to increase the rent"
+    },
+    {
+      "id": "agreed-before-may-2026",
+      "text": "If the increase was agreed before 1 May 2026 but takes effect after 1 May 2026, the increase will not apply."
+    }
+  ]
+}

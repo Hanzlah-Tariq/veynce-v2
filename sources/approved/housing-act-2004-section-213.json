@@ -1,0 +1,28 @@
+{
+  "id": "housing-act-2004-section-213",
+  "title": "Housing Act 2004, section 213",
+  "url": "https://www.legislation.gov.uk/ukpga/2004/34/section/213",
+  "site": "legislation.gov.uk",
+  "level": "primary_legislation",
+  "updated": "2026-06-22",
+  "fetched": "2026-12-24",
+  "sha256": "ea62375f0e18dc164577ae9ab86cb02b6f01296245909ddf28cacc1bfe700875",
+  "paragraphs": [
+    {
+      "id": "(1)",
+      "text": "Any tenancy deposit paid to a person in connection with an assured tenancy must, as from the time when it is received, be dealt with in accordance with an authorised scheme."
+    },
+    {
+      "id": "(3)",
+      "text": "Where a landlord receives a tenancy deposit in connection with an assured tenancy, the initial requirements of an authorised scheme must be complied with by the landlord in relation to the deposit within the period of 30 days beginning with the date on which it is received."
+    },
+    {
+      "id": "(5)",
+      "text": "A landlord who has received such a tenancy deposit must give the tenant and any relevant person such information relating to— (a) the authorised scheme applying to the deposit, (b) compliance by the landlord with the initial requirements of the scheme in relation to the deposit, and (c) the operation of provisions of this Chapter in relation to the deposit, as may be prescribed."
+    },
+    {
+      "id": "(6)",
+      "text": "The information required by subsection (5) must be given to the tenant and any relevant person— (a) in the prescribed form or in a form substantially to the same effect, and (b) within the period of 30 days beginning with the date on which the deposit is received by the landlord."
+    }
+  ]
+}

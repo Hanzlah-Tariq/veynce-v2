@@ -21,10 +21,243 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/samples/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Sample */
+        get: operations["get_sample_api_samples__id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * Answers
+         * @description The 4 eligibility answers.
+         */
+        Answers: {
+            /**
+             * In England
+             * @enum {string}
+             */
+            in_england: "yes" | "no" | "not_sure";
+            /**
+             * Landlord
+             * @enum {string}
+             */
+            landlord: "private" | "council" | "housing_association" | "lives_with_me" | "not_sure";
+            /**
+             * Main Home
+             * @enum {string}
+             */
+            main_home: "yes" | "no" | "not_sure";
+            /** Signed */
+            signed: boolean;
+        };
+        /** Clause */
+        Clause: {
+            /** Ref */
+            ref: string;
+            /** Topic */
+            topic: string;
+            /** Page */
+            page: number;
+            /** Text */
+            text: string;
+        };
+        /** Counts */
+        Counts: {
+            /** Red */
+            red: number;
+            /** Amber */
+            amber: number;
+            /** Green */
+            green: number;
+            /** Not Checked */
+            not_checked: number;
+            /** Clauses */
+            clauses: number;
+        };
+        /**
+         * Facts
+         * @description The confirmed facts. None means the renter chose "Not sure".
+         */
+        Facts: {
+            /** Signing Date */
+            signing_date?: string | null;
+            /** Start Date */
+            start_date?: string | null;
+            /** Rent */
+            rent?: string | null;
+            /** Rent Frequency */
+            rent_frequency?: ("monthly" | "four_weekly" | "fortnightly" | "weekly" | "quarterly" | "yearly" | "other") | null;
+            /** Deposit */
+            deposit?: string | null;
+            /** Deposit Paid On */
+            deposit_paid_on?: string | null;
+            /**
+             * Last Rise
+             * @default none
+             */
+            last_rise: components["schemas"]["LastRise"] | ("none" | "not_sure");
+        };
+        /** Finding */
+        Finding: {
+            /** Id */
+            id: string;
+            /** Clause */
+            clause: string;
+            /** Page */
+            page: number;
+            /**
+             * Label
+             * @enum {string}
+             */
+            label: "red" | "amber" | "green";
+            /** Rules */
+            rules: components["schemas"]["RuleName"][];
+            /** Topic */
+            topic: string;
+            /** Title */
+            title: string;
+            /** Summary */
+            summary: string;
+            /** Quote */
+            quote: string;
+            /** Why */
+            why: string;
+            /** Numbers */
+            numbers: components["schemas"]["NumberRow"][];
+            total: components["schemas"]["NumberRow"] | null;
+            source: components["schemas"]["Source"];
+            /** What To Do */
+            what_to_do: string;
+            /** Question */
+            question: string | null;
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
+        };
+        /** KeyDate */
+        KeyDate: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "deposit_protection" | "rent_rise";
+            /** On */
+            on: string | null;
+            /** Form 4A By */
+            form_4a_by?: string | null;
+        };
+        /** LastRise */
+        LastRise: {
+            /**
+             * On
+             * Format: date
+             */
+            on: string;
+            /**
+             * By
+             * @enum {string}
+             */
+            by: "notice" | "clause" | "not_sure";
+        };
+        /** NotChecked */
+        NotChecked: {
+            /** Clause */
+            clause: string;
+            /** Topic */
+            topic: string;
+            /** Page */
+            page: number;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "unsupported" | "extraction_failed" | "not_enough_information" | "out_of_scope";
+        };
+        /** NumberRow */
+        NumberRow: {
+            /** Label */
+            label: string;
+            /** Value */
+            value: string;
+        };
+        /** Report */
+        Report: {
+            /** Findings */
+            findings: components["schemas"]["Finding"][];
+            summary: components["schemas"]["Summary"];
+        };
+        /** RuleName */
+        RuleName: {
+            /**
+             * Id
+             * @enum {string}
+             */
+            id: "R1" | "R2a" | "R6" | "R9" | "R12";
+            /** Name */
+            name: string;
+        };
+        /**
+         * RuleResult
+         * @description Checked, with a label, or Doesn't apply, with a reason.
+         */
+        RuleResult: {
+            /**
+             * Id
+             * @enum {string}
+             */
+            id: "R1" | "R2a" | "R6" | "R9" | "R12";
+            /** Name */
+            name: string;
+            /** Label */
+            label: ("red" | "amber" | "green") | null;
+            /** Reason */
+            reason: string | null;
+        };
+        /** Sample */
+        Sample: {
+            /** Clauses */
+            clauses: components["schemas"]["Clause"][];
+            answers: components["schemas"]["Answers"];
+            facts: components["schemas"]["Facts"];
+            report: components["schemas"]["Report"];
+        };
+        /** Source */
+        Source: {
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "Law" | "Government guidance";
+            /** Title */
+            title: string;
+            /** Link Text */
+            link_text: string;
+            /** Site */
+            site: string;
+            /** Url */
+            url: string;
+            /** Quote */
+            quote: string;
+            /** Updated */
+            updated: string | null;
+        };
         /**
          * Status
          * @description When the official sources were last checked, and which rules are paused.
@@ -37,6 +270,44 @@ export interface components {
             last_checked: string;
             /** Paused Rules */
             paused_rules: ("R1" | "R2a" | "R6" | "R9" | "R12")[];
+        };
+        /** Summary */
+        Summary: {
+            counts: components["schemas"]["Counts"];
+            verdict: components["schemas"]["Verdict"];
+            /** Rules */
+            rules: components["schemas"]["RuleResult"][];
+            /** Not Checked */
+            not_checked: components["schemas"]["NotChecked"][];
+            /** Questions */
+            questions: string[];
+            /** Key Dates */
+            key_dates: components["schemas"]["KeyDate"][];
+        };
+        /** ValidationError */
+        ValidationError: {
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
+            /** Input */
+            input?: unknown;
+            /** Context */
+            ctx?: Record<string, never>;
+        };
+        /** Verdict */
+        Verdict: {
+            /**
+             * Key
+             * @enum {string}
+             */
+            key: "critical" | "warning" | "fine" | "some" | "none";
+            /** Title */
+            title: string;
+            /** Line */
+            line: string;
         };
     };
     responses: never;
@@ -63,6 +334,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    get_sample_api_samples__id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: "example-agreement";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Sample"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

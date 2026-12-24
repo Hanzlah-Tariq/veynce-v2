@@ -1,0 +1,430 @@
+{
+  "clauses": [
+    {
+      "ref": "1.1",
+      "topic": "Start of the tenancy",
+      "page": 1,
+      "text": "The tenancy begins on 1 February 2027 and continues from month to month."
+    },
+    {
+      "ref": "1.2",
+      "topic": "The property",
+      "page": 1,
+      "text": "The property is the dwelling at Flat 2, 14 Sample Street, Exampleton, VX1 2AB."
+    },
+    {
+      "ref": "3.1",
+      "topic": "Rent",
+      "page": 2,
+      "text": "The rent is £1,200 per calendar month, payable on the 1st of each month."
+    },
+    {
+      "ref": "3.2",
+      "topic": "Rent in advance",
+      "page": 2,
+      "text": "On signing, the Tenant shall pay £2,400, being the first two months’ rent."
+    },
+    {
+      "ref": "3.3",
+      "topic": "How you pay rent",
+      "page": 2,
+      "text": "Rent shall be paid by standing order to the account notified by the Landlord."
+    },
+    {
+      "ref": "3.4",
+      "topic": "Bills",
+      "page": 2,
+      "text": "The rent includes water charges but not council tax, gas or electricity."
+    },
+    {
+      "ref": "3.5",
+      "topic": "Rent increase",
+      "page": 2,
+      "text": "The Landlord may increase the rent annually by giving notice to the Tenant."
+    },
+    {
+      "ref": "3.6",
+      "topic": "Late rent interest",
+      "page": 2,
+      "text": "If rent is more than 14 days late, interest is payable at 3% above the Bank of England base rate."
+    },
+    {
+      "ref": "4.1",
+      "topic": "Deposit",
+      "page": 3,
+      "text": "The Tenant shall pay a deposit of £1,500 (one thousand five hundred pounds) on or before the signing of this Agreement."
+    },
+    {
+      "ref": "4.2",
+      "topic": "Deposit protection",
+      "page": 3,
+      "text": "The Landlord will protect the deposit with an authorised tenancy deposit scheme and give the Tenant the prescribed information within 30 days of receiving it."
+    },
+    {
+      "ref": "4.3",
+      "topic": "Deposit return",
+      "page": 3,
+      "text": "At the end of the tenancy the deposit will be returned, less any amounts agreed between the parties or decided by the scheme."
+    },
+    {
+      "ref": "5.1",
+      "topic": "Use of the property",
+      "page": 3,
+      "text": "The Tenant shall use the property as a private home only."
+    },
+    {
+      "ref": "5.2",
+      "topic": "Pets",
+      "page": 3,
+      "text": "The Tenant shall not keep any pet without the Landlord’s written consent."
+    },
+    {
+      "ref": "5.3",
+      "topic": "Repairs",
+      "page": 4,
+      "text": "The Tenant shall tell the Landlord promptly about any repair the property needs."
+    },
+    {
+      "ref": "5.4",
+      "topic": "Garden",
+      "page": 4,
+      "text": "The Tenant shall keep the garden tidy."
+    },
+    {
+      "ref": "5.5",
+      "topic": "Guests",
+      "page": 4,
+      "text": "The Tenant may have guests to stay for short visits."
+    },
+    {
+      "ref": "5.6",
+      "topic": "Keys",
+      "page": 4,
+      "text": "The Tenant shall return all keys to the Landlord at the end of the tenancy."
+    },
+    {
+      "ref": "5.7",
+      "topic": "Inventory",
+      "page": 4,
+      "text": "The inventory attached to this Agreement lists the contents of the property and their condition."
+    }
+  ],
+  "answers": {
+    "in_england": "yes",
+    "landlord": "private",
+    "main_home": "yes",
+    "signed": false
+  },
+  "facts": {
+    "signing_date": null,
+    "start_date": "2027-02-01",
+    "rent": "1200.00",
+    "rent_frequency": "monthly",
+    "deposit": "1500.00",
+    "deposit_paid_on": null,
+    "last_rise": "none"
+  },
+  "report": {
+    "findings": [
+      {
+        "id": "r9-4.1",
+        "clause": "4.1",
+        "page": 3,
+        "label": "red",
+        "rules": [
+          {
+            "id": "R9",
+            "name": "Deposit limit"
+          }
+        ],
+        "topic": "Deposit",
+        "title": "Deposit is over the limit",
+        "summary": "Your £1,500 deposit is £115.39 more than the limit of £1,384.61.",
+        "quote": "The Tenant shall pay a deposit of £1,500 (one thousand five hundred pounds) on or before the signing of this Agreement.",
+        "why": "A deposit can be at most 5 weeks’ rent when the yearly rent is under £50,000. Anything above that is likely not allowed.",
+        "numbers": [
+          {
+            "label": "Rent a year",
+            "value": "£14,400.00"
+          },
+          {
+            "label": "One week’s rent (£14,400 ÷ 52)",
+            "value": "£276.92"
+          },
+          {
+            "label": "Limit: 5 weeks’ rent (£14,400 ÷ 52 × 5, rounded down to the penny)",
+            "value": "£1,384.61"
+          },
+          {
+            "label": "Your deposit",
+            "value": "£1,500.00"
+          }
+        ],
+        "total": {
+          "label": "Over the limit",
+          "value": "£115.39"
+        },
+        "source": {
+          "level": "Law",
+          "title": "Tenant Fees Act 2019, Schedule 1",
+          "link_text": "Tenant Fees Act 2019, Schedule 1, paragraph 2",
+          "site": "legislation.gov.uk",
+          "url": "https://www.legislation.gov.uk/ukpga/2019/4/schedule/1",
+          "quote": "But if the amount of the tenancy deposit exceeds— (a) the amount of five weeks' rent, where the annual rent in respect of the tenancy immediately after its grant, renewal or continuance is less than £50,000, or (b) the amount of six weeks' rent, where the annual rent in respect of the tenancy immediately after its grant, renewal or continuance is £50,000 or more, the amount of the excess is a prohibited payment.",
+          "updated": "2026-06-19"
+        },
+        "what_to_do": "Ask your landlord to lower the deposit to £1,384.61 or less before you sign.",
+        "question": "Clause 4.1 asks for a £1,500 deposit. With rent of £1,200 a month, the most a deposit can be is £1,384.61 (5 weeks’ rent). Can you lower it to £1,384.61 or less?"
+      },
+      {
+        "id": "r2a-3.2",
+        "clause": "3.2",
+        "page": 2,
+        "label": "red",
+        "rules": [
+          {
+            "id": "R2a",
+            "name": "Rent before you move in"
+          }
+        ],
+        "topic": "Rent in advance",
+        "title": "Too much rent before you move in",
+        "summary": "£2,400 is asked for before the start date. The limit is £1,200, the first month’s rent.",
+        "quote": "On signing, the Tenant shall pay £2,400, being the first two months’ rent.",
+        "why": "Between signing and the start date, a landlord can only ask for the first month’s rent.",
+        "numbers": [
+          {
+            "label": "Rent a month",
+            "value": "£1,200.00"
+          },
+          {
+            "label": "Asked before the start date",
+            "value": "£2,400.00"
+          }
+        ],
+        "total": {
+          "label": "Over the limit",
+          "value": "£1,200.00"
+        },
+        "source": {
+          "level": "Government guidance",
+          "title": "Renters’ Rights Act overview for tenants",
+          "link_text": "GOV.UK: Renters’ Rights Act overview for tenants",
+          "site": "GOV.UK",
+          "url": "https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants",
+          "quote": "…you can be asked to pay a maximum of 1 month’s rent in advance.",
+          "updated": "2026-05-01"
+        },
+        "what_to_do": "Ask to pay only the first month’s rent, £1,200, before the tenancy starts.",
+        "question": "Clause 3.2 asks for £2,400 before the tenancy starts. Can we change this to the first month’s rent (£1,200) only?"
+      },
+      {
+        "id": "r6-3.5",
+        "clause": "3.5",
+        "page": 2,
+        "label": "amber",
+        "rules": [
+          {
+            "id": "R6",
+            "name": "How rent can go up"
+          },
+          {
+            "id": "R1",
+            "name": "Rent review clauses"
+          }
+        ],
+        "topic": "Rent increase",
+        "title": "Rent increase notice is unclear",
+        "summary": "It does not say you get 2 months’ notice on Form 4A (the official form for a rent increase).",
+        "quote": "The Landlord may increase the rent annually by giving notice to the Tenant.",
+        "why": "Rent can go up once a year, not in the first year, and only with at least 2 months’ notice on Form 4A. This clause does not say how.",
+        "numbers": [],
+        "total": null,
+        "source": {
+          "level": "Government guidance",
+          "title": "Renters’ Rights Act overview for tenants",
+          "link_text": "GOV.UK: Renters’ Rights Act overview for tenants",
+          "site": "GOV.UK",
+          "url": "https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants",
+          "quote": "They must use Form 4A and give you at least 2 months’ notice.",
+          "updated": "2026-05-01"
+        },
+        "what_to_do": "Ask your landlord to confirm any rise will use Form 4A with at least 2 months’ notice.",
+        "question": "Clause 3.5 says the rent may go up “annually by giving notice”. Can you confirm any rise will use Form 4A, with at least 2 months’ notice?"
+      },
+      {
+        "id": "r12-3.1",
+        "clause": "3.1",
+        "page": 2,
+        "label": "green",
+        "rules": [
+          {
+            "id": "R12",
+            "name": "Rent period"
+          }
+        ],
+        "topic": "Rent period",
+        "title": "Rent is paid monthly",
+        "summary": "Monthly rent meets the rent period rule.",
+        "quote": "The rent is £1,200 per calendar month, payable on the 1st of each month.",
+        "why": "Rent can be due for a month at most. Monthly rent meets this rule.",
+        "numbers": [],
+        "total": null,
+        "source": {
+          "level": "Law",
+          "title": "Housing Act 1988, section 4A",
+          "link_text": "Housing Act 1988, section 4A",
+          "site": "legislation.gov.uk",
+          "url": "https://www.legislation.gov.uk/ukpga/1988/50/section/4A",
+          "quote": "Terms of an assured tenancy which provide for the rent periods are of no effect unless each rent period is— (a) a period of 28 days or shorter, or (b) a monthly rent period.",
+          "updated": "2026-10-27"
+        },
+        "what_to_do": "Nothing to do.",
+        "question": null
+      }
+    ],
+    "summary": {
+      "counts": {
+        "red": 2,
+        "amber": 1,
+        "green": 1,
+        "not_checked": 13,
+        "clauses": 18
+      },
+      "verdict": {
+        "key": "critical",
+        "title": "2 things in this agreement are likely not allowed",
+        "line": "Raise them with your landlord before you sign. 1 more thing needs checking."
+      },
+      "rules": [
+        {
+          "id": "R2a",
+          "name": "Rent before you move in",
+          "label": "red",
+          "reason": null
+        },
+        {
+          "id": "R9",
+          "name": "Deposit limit",
+          "label": "red",
+          "reason": null
+        },
+        {
+          "id": "R6",
+          "name": "How rent can go up",
+          "label": "amber",
+          "reason": null
+        },
+        {
+          "id": "R12",
+          "name": "Rent period",
+          "label": "green",
+          "reason": null
+        },
+        {
+          "id": "R1",
+          "name": "Rent review clauses",
+          "label": "amber",
+          "reason": null
+        }
+      ],
+      "not_checked": [
+        {
+          "clause": "1.1",
+          "topic": "Start of the tenancy",
+          "page": 1,
+          "reason": "unsupported"
+        },
+        {
+          "clause": "1.2",
+          "topic": "The property",
+          "page": 1,
+          "reason": "unsupported"
+        },
+        {
+          "clause": "3.3",
+          "topic": "How you pay rent",
+          "page": 2,
+          "reason": "unsupported"
+        },
+        {
+          "clause": "3.4",
+          "topic": "Bills",
+          "page": 2,
+          "reason": "unsupported"
+        },
+        {
+          "clause": "3.6",
+          "topic": "Late rent interest",
+          "page": 2,
+          "reason": "unsupported"
+        },
+        {
+          "clause": "4.3",
+          "topic": "Deposit return",
+          "page": 3,
+          "reason": "unsupported"
+        },
+        {
+          "clause": "5.1",
+          "topic": "Use of the property",
+          "page": 3,
+          "reason": "unsupported"
+        },
+        {
+          "clause": "5.2",
+          "topic": "Pets",
+          "page": 3,
+          "reason": "unsupported"
+        },
+        {
+          "clause": "5.3",
+          "topic": "Repairs",
+          "page": 4,
+          "reason": "unsupported"
+        },
+        {
+          "clause": "5.4",
+          "topic": "Garden",
+          "page": 4,
+          "reason": "unsupported"
+        },
+        {
+          "clause": "5.5",
+          "topic": "Guests",
+          "page": 4,
+          "reason": "unsupported"
+        },
+        {
+          "clause": "5.6",
+          "topic": "Keys",
+          "page": 4,
+          "reason": "unsupported"
+        },
+        {
+          "clause": "5.7",
+          "topic": "Inventory",
+          "page": 4,
+          "reason": "unsupported"
+        }
+      ],
+      "questions": [
+        "Clause 4.1 asks for a £1,500 deposit. With rent of £1,200 a month, the most a deposit can be is £1,384.61 (5 weeks’ rent). Can you lower it to £1,384.61 or less?",
+        "Clause 3.2 asks for £2,400 before the tenancy starts. Can we change this to the first month’s rent (£1,200) only?",
+        "Clause 3.5 says the rent may go up “annually by giving notice”. Can you confirm any rise will use Form 4A, with at least 2 months’ notice?"
+      ],
+      "key_dates": [
+        {
+          "kind": "deposit_protection",
+          "on": null,
+          "form_4a_by": null
+        },
+        {
+          "kind": "rent_rise",
+          "on": "2028-02-01",
+          "form_4a_by": "2027-12-01"
+        }
+      ]
+    }
+  }
+}

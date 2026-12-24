@@ -1,0 +1,32 @@
+{
+  "id": "housing-act-1988-section-4a",
+  "title": "Housing Act 1988, section 4A",
+  "url": "https://www.legislation.gov.uk/ukpga/1988/50/section/4A",
+  "site": "legislation.gov.uk",
+  "level": "primary_legislation",
+  "updated": "2026-10-27",
+  "fetched": "2026-12-24",
+  "sha256": "5f1211d963ed1483c39295a1b7b565779355169b3cbd21f118aef2f8e26bba63",
+  "paragraphs": [
+    {
+      "id": "(3)",
+      "text": "Terms of an assured tenancy which provide for the rent periods are of no effect unless each rent period is— (a) a period of 28 days or shorter, or (b) a monthly rent period."
+    },
+    {
+      "id": "(4)",
+      "text": "Those terms may provide for different rent periods at different times during the assured tenancy (but each rent period must be permitted by subsection (3))."
+    },
+    {
+      "id": "(5)",
+      "text": "Where terms of an assured tenancy are of no effect by virtue of subsection (3), the tenancy has effect as if it provided— (a) for successive rent periods of one month beginning with the first day of the tenancy, and (b) for the rent for each such rent period— (i) to be the amount calculated in accordance with the formula in subsection (6), and (ii) to be due on the first day of the period."
+    },
+    {
+      "id": "(6)",
+      "text": "The formula is— R/D × 30.42 where— R is the rent that would have been due for the first rent period of the tenancy under the terms that are of no effect by virtue of subsection (3); D is the number of whole days in that period."
+    },
+    {
+      "id": "(8)",
+      "text": "For the purposes of this section, terms of an assured tenancy provide for “monthly” rent periods if they provide for rent to be payable for successive periods of one month, disregarding any provision for the first period to be a different period not exceeding 30 days."
+    }
+  ]
+}

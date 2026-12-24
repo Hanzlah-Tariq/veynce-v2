@@ -1,0 +1,16 @@
+{
+  "id": "govuk-rent-in-advance-guidance",
+  "title": "Asking for rent in advance: guidance for local authorities",
+  "url": "https://www.gov.uk/government/publications/asking-for-rent-in-advance-guidance-for-local-authorities/asking-for-rent-in-advance-guidance-for-local-authorities",
+  "site": "GOV.UK",
+  "level": "statutory_guidance",
+  "updated": "2026-05-08",
+  "fetched": "2026-12-24",
+  "sha256": "3d7a75853fd5e557c7e7e7c3f30c37fecb78f8d4a13f4b13be83a82d28a83013",
+  "paragraphs": [
+    {
+      "id": "first-payment",
+      "text": "If a tenant pays their rent monthly, then a landlord can ask them to pay their first month’s rent at any time between signing the tenancy agreement and the tenancy starting. This is also known as the pre-tenancy period. If the tenant is paying rent more frequently than monthly, for example, weekly, the landlord can ask the tenant to pay up to the first 28 days’ rent during the pre-tenancy period."
+    }
+  ]
+}

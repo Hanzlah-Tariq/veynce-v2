@@ -1,0 +1,24 @@
+{
+  "id": "govuk-overview-for-tenants",
+  "title": "Renters’ Rights Act overview for tenants",
+  "url": "https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants",
+  "site": "GOV.UK",
+  "level": "guidance",
+  "updated": "2026-05-01",
+  "fetched": "2026-12-24",
+  "sha256": "7f23b847440be813af6ab6650291e92f36ab19be7cae41c25e8d9cf58b4bc0b6",
+  "paragraphs": [
+    {
+      "id": "rent-before-signing",
+      "text": "Your landlord cannot ask for, encourage or accept a payment of rent before you have signed the tenancy agreement."
+    },
+    {
+      "id": "rent-in-advance",
+      "text": "When you have signed the tenancy agreement, you can be asked to pay a maximum of 1 month’s rent in advance."
+    },
+    {
+      "id": "rent-increases",
+      "text": "Your landlord can only increase the rent once a year and not in the first 12 months of a new tenancy. They must use Form 4A and give you at least 2 months’ notice. You can challenge a proposed rent increase that is above the market rent."
+    }
+  ]
+}

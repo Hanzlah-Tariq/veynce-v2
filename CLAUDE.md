@@ -50,6 +50,7 @@ The full lists are in the SRS (Tech stack) and the high-level design (Components
 | Fix lint and format | `backend/` | `uv run ruff check --fix . && uv run ruff format .` |
 | Types | `backend/` | `uv run pyright` |
 | Tests | `backend/` | `uv run pytest` |
+| Remake the example report | `backend/` | `uv run python -m app.report.make_sample` (after changing a rule or the example) |
 | Install packages | `frontend/` | `pnpm install` |
 | Lint and format check | `frontend/` | `pnpm lint` |
 | Fix lint and format | `frontend/` | `pnpm format` |
@@ -113,7 +114,7 @@ scripts/                  check_sources.py, index_sources.py
 
 ## Steps
 
-### [ ] Step 1: Skeleton
+### [x] Step 1: Skeleton
 
 Read: SRS (Tech stack). High-level design (Components and Python libraries; Screens and routes; Project structure; API endpoints and shared types; Deployment).
 
@@ -128,7 +129,7 @@ Read: SRS (Tech stack). High-level design (Components and Python libraries; Scre
 
 **Done when:** one command starts everything, the frontend shows the reply from /api/status, and all checks pass.
 
-### [ ] Step 2: The real law
+### [x] Step 2: The real law
 
 Read: Rule specs (How each spec works; R1; R2a; R6; R9; R12; Sources). SRS (B. Rule engine; Legal sources and rule table; Labels and statuses). High-level design (Who builds what on the report).
 

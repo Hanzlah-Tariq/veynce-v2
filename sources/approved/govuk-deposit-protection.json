@@ -1,0 +1,24 @@
+{
+  "id": "govuk-deposit-protection",
+  "title": "Tenancy deposit protection",
+  "url": "https://www.gov.uk/tenancy-deposit-protection",
+  "site": "GOV.UK",
+  "level": "guidance",
+  "updated": null,
+  "fetched": "2026-12-24",
+  "sha256": "686006608dcf5d4bd3e30b31d4c0d2df0e68aad348c8b3b6c0049491e7e2d10c",
+  "paragraphs": [
+    {
+      "id": "must-use-a-scheme",
+      "text": "Your landlord must put your deposit in a government-approved tenancy deposit scheme (TDP) if you rent your home on an assured periodic tenancy (APT). APTs replaced assured shorthold tenancies on 1 May 2026."
+    },
+    {
+      "id": "schemes",
+      "text": "In England and Wales your deposit can be registered with: Deposit Protection Service; MyDeposits - including deposits that were held by Capita; Tenancy Deposit Scheme"
+    },
+    {
+      "id": "within-30-days",
+      "text": "Your landlord or letting agent must put your deposit in the scheme within 30 days of getting it."
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 A free, open-source web app for private renters in England. Choose your tenancy agreement (PDF) and see which clauses are affected by the Renters' Rights Act, or ask a question in plain English. It gives information, not legal advice.
 
-The app is being built in steps. So far it has every route as an empty page, and an API that reports when the rules were last checked.
+The app is being built in steps. So far it has every route as an empty page, and an API with the 5 rules and a full example report. No AI is connected yet.
 
 ## Start it
 
@@ -48,6 +48,16 @@ pnpm build
 ```
 
 The frontend's API types are generated from the backend. After changing an endpoint or model, run `pnpm gen:api` in `frontend/`.
+
+## The rules and the example report
+
+Each rule is one file in `backend/app/rules/`, and its test cases come from [the rule specs](docs/rule-specs.md). The official paragraphs they cite are in `sources/approved/`, under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+`samples/example-agreement.input.json` holds the example agreement. The rules turn it into `samples/example-agreement.json`, which the API serves at http://localhost:8000/api/samples/example-agreement. After changing a rule or the example, remake it from `backend/`:
+
+```bash
+uv run python -m app.report.make_sample
+```
 
 ## Settings
 

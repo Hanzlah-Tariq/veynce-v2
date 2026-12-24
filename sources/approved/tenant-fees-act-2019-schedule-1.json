@@ -1,0 +1,32 @@
+{
+  "id": "tenant-fees-act-2019-schedule-1",
+  "title": "Tenant Fees Act 2019, Schedule 1",
+  "url": "https://www.legislation.gov.uk/ukpga/2019/4/schedule/1",
+  "site": "legislation.gov.uk",
+  "level": "primary_legislation",
+  "updated": "2026-06-19",
+  "fetched": "2026-12-24",
+  "sha256": "180fa67458dbb319dcd12c269335e33cb3d3efe1e5d9048671eccfff8eb8e571",
+  "paragraphs": [
+    {
+      "id": "1(1A)",
+      "text": "But a payment of rent is a prohibited payment if— (a) it is payable before the tenancy is entered into, and (b) the tenancy is an assured tenancy."
+    },
+    {
+      "id": "2(1)",
+      "text": "A payment of a tenancy deposit is a permitted payment."
+    },
+    {
+      "id": "2(2)",
+      "text": "In this Act “tenancy deposit” means money intended to be held (by a landlord or otherwise) as security for— (a) the performance of any obligations of a tenant, or (b) the discharge of any liability of a tenant, arising under or in connection with a tenancy."
+    },
+    {
+      "id": "2(3)",
+      "text": "But if the amount of the tenancy deposit exceeds— (a) the amount of five weeks' rent, where the annual rent in respect of the tenancy immediately after its grant, renewal or continuance is less than £50,000, or (b) the amount of six weeks' rent, where the annual rent in respect of the tenancy immediately after its grant, renewal or continuance is £50,000 or more, the amount of the excess is a prohibited payment."
+    },
+    {
+      "id": "2(4)",
+      "text": "In this paragraph— (a) “five weeks' rent” means five times one week's rent, (b) “six weeks' rent” means six times one week's rent, and (c) “one week's rent” means the amount of the annual rent payable in respect of the tenancy immediately after its grant, renewal or continuance divided by 52."
+    }
+  ]
+}
