@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
+    "make:sample": "node src/features/pdf/make-sample.ts",
     "openapi": "uv run --directory ../backend python -c 'import json; from app.main import app; print(json.dumps(app.openapi()))' > openapi.json",
     "gen:api": "pnpm run openapi && openapi-typescript openapi.json -o src/api/schema.d.ts",
     "check:api": "pnpm run gen:api --check"
@@ -28,8 +29,10 @@
     "clsx": "^2.1.1",
     "lucide-react": "^1.96.0",
     "openapi-fetch": "^0.17.0",
+    "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-resizable-panels": "^4.28.0",
     "zustand": "^5.1.1"
   },
   "devDependencies": {

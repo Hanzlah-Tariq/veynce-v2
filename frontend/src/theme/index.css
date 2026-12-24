@@ -7,13 +7,27 @@
 /* A phone on its side or 400% zoom: nothing may stick to the screen. */
 @custom-variant short (@media (max-height: 500px));
 
+@page {
+  size: A4;
+  margin: 60px;
+}
+
 @layer base {
   html {
     color-scheme: light;
     scroll-padding-top: 84px; /* so the sticky header never covers what has focus */
 
     &.dark {
-      color-scheme: dark;
+      @media not print {
+        color-scheme: dark;
+      }
+    }
+
+    /* Under 1024 px the report tabs stick below the header too. */
+    @media (width < 1024px) and (min-height: 501px) {
+      &:has([data-report-tabs]) {
+        scroll-padding-top: 124px;
+      }
     }
 
     @media (max-height: 500px) {
@@ -22,7 +36,7 @@
   }
 
   body {
-    @apply body bg-bg text-text antialiased wrap-break-word;
+    @apply body bg-bg text-text antialiased wrap-break-word print:bg-paper;
   }
 
   :focus-visible {

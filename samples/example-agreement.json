@@ -4,109 +4,352 @@
       "ref": "1.1",
       "topic": "Start of the tenancy",
       "page": 1,
-      "text": "The tenancy begins on 1 February 2027 and continues from month to month."
+      "text": "The tenancy begins on 1 February 2027 and continues from month to month.",
+      "boxes": [
+        {
+          "page": 1,
+          "x": 0.07437,
+          "y": 0.22315,
+          "width": 0.73124,
+          "height": 0.01603,
+          "start": 137,
+          "end": 213
+        }
+      ]
     },
     {
       "ref": "1.2",
       "topic": "The property",
       "page": 1,
-      "text": "The property is the dwelling at Flat 2, 14 Sample Street, Exampleton, VX1 2AB."
+      "text": "The property is the dwelling at Flat 2, 14 Sample Street, Exampleton, VX1 2AB.",
+      "boxes": [
+        {
+          "page": 1,
+          "x": 0.07437,
+          "y": 0.29442,
+          "width": 0.7674,
+          "height": 0.01603,
+          "start": 214,
+          "end": 296
+        }
+      ]
     },
     {
       "ref": "3.1",
       "topic": "Rent",
       "page": 2,
-      "text": "The rent is £1,200 per calendar month, payable on the 1st of each month."
+      "text": "The rent is £1,200 per calendar month, payable on the 1st of each month.",
+      "boxes": [
+        {
+          "page": 2,
+          "x": 0.07437,
+          "y": 0.12516,
+          "width": 0.69651,
+          "height": 0.01603,
+          "start": 8,
+          "end": 84
+        }
+      ]
     },
     {
       "ref": "3.2",
       "topic": "Rent in advance",
       "page": 2,
-      "text": "On signing, the Tenant shall pay £2,400, being the first two months’ rent."
+      "text": "On signing, the Tenant shall pay £2,400, being the first two months’ rent.",
+      "boxes": [
+        {
+          "page": 2,
+          "x": 0.07437,
+          "y": 0.19643,
+          "width": 0.69589,
+          "height": 0.01603,
+          "start": 85,
+          "end": 163
+        }
+      ]
     },
     {
       "ref": "3.3",
       "topic": "How you pay rent",
       "page": 2,
-      "text": "Rent shall be paid by standing order to the account notified by the Landlord."
+      "text": "Rent shall be paid by standing order to the account notified by the Landlord.",
+      "boxes": [
+        {
+          "page": 2,
+          "x": 0.07437,
+          "y": 0.26769,
+          "width": 0.72595,
+          "height": 0.01603,
+          "start": 164,
+          "end": 245
+        }
+      ]
     },
     {
       "ref": "3.4",
       "topic": "Bills",
       "page": 2,
-      "text": "The rent includes water charges but not council tax, gas or electricity."
+      "text": "The rent includes water charges but not council tax, gas or electricity.",
+      "boxes": [
+        {
+          "page": 2,
+          "x": 0.07437,
+          "y": 0.33896,
+          "width": 0.66371,
+          "height": 0.01603,
+          "start": 246,
+          "end": 322
+        }
+      ]
     },
     {
       "ref": "3.5",
       "topic": "Rent increase",
       "page": 2,
-      "text": "The Landlord may increase the rent annually by giving notice to the Tenant."
+      "text": "The Landlord may increase the rent annually by giving notice to the Tenant.",
+      "boxes": [
+        {
+          "page": 2,
+          "x": 0.07437,
+          "y": 0.41022,
+          "width": 0.72285,
+          "height": 0.01603,
+          "start": 323,
+          "end": 402
+        }
+      ]
     },
     {
       "ref": "3.6",
       "topic": "Late rent interest",
       "page": 2,
-      "text": "If rent is more than 14 days late, interest is payable at 3% above the Bank of England base rate."
+      "text": "If rent is more than 14 days late, interest is payable at 3% above the Bank of England base rate.",
+      "boxes": [
+        {
+          "page": 2,
+          "x": 0.07437,
+          "y": 0.48149,
+          "width": 0.8078,
+          "height": 0.01603,
+          "start": 403,
+          "end": 493
+        },
+        {
+          "page": 2,
+          "x": 0.07437,
+          "y": 0.50821,
+          "width": 0.08567,
+          "height": 0.01603,
+          "start": 494,
+          "end": 504
+        }
+      ]
     },
     {
       "ref": "4.1",
       "topic": "Deposit",
       "page": 3,
-      "text": "The Tenant shall pay a deposit of £1,500 (one thousand five hundred pounds) on or before the signing of this Agreement."
+      "text": "The Tenant shall pay a deposit of £1,500 (one thousand five hundred pounds) on or before the signing of this Agreement.",
+      "boxes": [
+        {
+          "page": 3,
+          "x": 0.07437,
+          "y": 0.12516,
+          "width": 0.85084,
+          "height": 0.01603,
+          "start": 11,
+          "end": 103
+        },
+        {
+          "page": 3,
+          "x": 0.07437,
+          "y": 0.15188,
+          "width": 0.27415,
+          "height": 0.01603,
+          "start": 104,
+          "end": 134
+        }
+      ]
     },
     {
       "ref": "4.2",
       "topic": "Deposit protection",
       "page": 3,
-      "text": "The Landlord will protect the deposit with an authorised tenancy deposit scheme and give the Tenant the prescribed information within 30 days of receiving it."
+      "text": "The Landlord will protect the deposit with an authorised tenancy deposit scheme and give the Tenant the prescribed information within 30 days of receiving it.",
+      "boxes": [
+        {
+          "page": 3,
+          "x": 0.07437,
+          "y": 0.22315,
+          "width": 0.84963,
+          "height": 0.01603,
+          "start": 135,
+          "end": 227
+        },
+        {
+          "page": 3,
+          "x": 0.07437,
+          "y": 0.24988,
+          "width": 0.61867,
+          "height": 0.01603,
+          "start": 228,
+          "end": 297
+        }
+      ]
     },
     {
       "ref": "4.3",
       "topic": "Deposit return",
       "page": 3,
-      "text": "At the end of the tenancy the deposit will be returned, less any amounts agreed between the parties or decided by the scheme."
+      "text": "At the end of the tenancy the deposit will be returned, less any amounts agreed between the parties or decided by the scheme.",
+      "boxes": [
+        {
+          "page": 3,
+          "x": 0.07437,
+          "y": 0.32114,
+          "width": 0.82923,
+          "height": 0.01603,
+          "start": 298,
+          "end": 389
+        },
+        {
+          "page": 3,
+          "x": 0.07437,
+          "y": 0.34787,
+          "width": 0.33582,
+          "height": 0.01603,
+          "start": 390,
+          "end": 427
+        }
+      ]
     },
     {
       "ref": "5.1",
       "topic": "Use of the property",
       "page": 3,
-      "text": "The Tenant shall use the property as a private home only."
+      "text": "The Tenant shall use the property as a private home only.",
+      "boxes": [
+        {
+          "page": 3,
+          "x": 0.07437,
+          "y": 0.48505,
+          "width": 0.55127,
+          "height": 0.01603,
+          "start": 451,
+          "end": 512
+        }
+      ]
     },
     {
       "ref": "5.2",
       "topic": "Pets",
       "page": 3,
-      "text": "The Tenant shall not keep any pet without the Landlord’s written consent."
+      "text": "The Tenant shall not keep any pet without the Landlord’s written consent.",
+      "boxes": [
+        {
+          "page": 3,
+          "x": 0.07437,
+          "y": 0.55632,
+          "width": 0.70212,
+          "height": 0.01603,
+          "start": 513,
+          "end": 590
+        }
+      ]
     },
     {
       "ref": "5.3",
       "topic": "Repairs",
       "page": 4,
-      "text": "The Tenant shall tell the Landlord promptly about any repair the property needs."
+      "text": "The Tenant shall tell the Landlord promptly about any repair the property needs.",
+      "boxes": [
+        {
+          "page": 4,
+          "x": 0.07437,
+          "y": 0.05924,
+          "width": 0.76193,
+          "height": 0.01603,
+          "start": 0,
+          "end": 84
+        }
+      ]
     },
     {
       "ref": "5.4",
       "topic": "Garden",
       "page": 4,
-      "text": "The Tenant shall keep the garden tidy."
+      "text": "The Tenant shall keep the garden tidy.",
+      "boxes": [
+        {
+          "page": 4,
+          "x": 0.07437,
+          "y": 0.13051,
+          "width": 0.37861,
+          "height": 0.01603,
+          "start": 85,
+          "end": 127
+        }
+      ]
     },
     {
       "ref": "5.5",
       "topic": "Guests",
       "page": 4,
-      "text": "The Tenant may have guests to stay for short visits."
+      "text": "The Tenant may have guests to stay for short visits.",
+      "boxes": [
+        {
+          "page": 4,
+          "x": 0.07437,
+          "y": 0.20177,
+          "width": 0.49924,
+          "height": 0.01603,
+          "start": 128,
+          "end": 184
+        }
+      ]
     },
     {
       "ref": "5.6",
       "topic": "Keys",
       "page": 4,
-      "text": "The Tenant shall return all keys to the Landlord at the end of the tenancy."
+      "text": "The Tenant shall return all keys to the Landlord at the end of the tenancy.",
+      "boxes": [
+        {
+          "page": 4,
+          "x": 0.07437,
+          "y": 0.27304,
+          "width": 0.69743,
+          "height": 0.01603,
+          "start": 185,
+          "end": 264
+        }
+      ]
     },
     {
       "ref": "5.7",
       "topic": "Inventory",
       "page": 4,
-      "text": "The inventory attached to this Agreement lists the contents of the property and their condition."
+      "text": "The inventory attached to this Agreement lists the contents of the property and their condition.",
+      "boxes": [
+        {
+          "page": 4,
+          "x": 0.07437,
+          "y": 0.3443,
+          "width": 0.79294,
+          "height": 0.01603,
+          "start": 265,
+          "end": 354
+        },
+        {
+          "page": 4,
+          "x": 0.07437,
+          "y": 0.37103,
+          "width": 0.09138,
+          "height": 0.01603,
+          "start": 355,
+          "end": 365
+        }
+      ]
     }
   ],
   "answers": {
@@ -130,11 +373,32 @@
         "id": "r9-4.1",
         "clause": "4.1",
         "page": 3,
+        "boxes": [
+          {
+            "page": 3,
+            "x": 0.07437,
+            "y": 0.12516,
+            "width": 0.85084,
+            "height": 0.01603,
+            "start": 11,
+            "end": 103
+          },
+          {
+            "page": 3,
+            "x": 0.07437,
+            "y": 0.15188,
+            "width": 0.27415,
+            "height": 0.01603,
+            "start": 104,
+            "end": 134
+          }
+        ],
         "label": "red",
         "rules": [
           {
             "id": "R9",
-            "name": "Deposit limit"
+            "name": "Deposit limit",
+            "rechecking": false
           }
         ],
         "topic": "Deposit",
@@ -180,11 +444,23 @@
         "id": "r2a-3.2",
         "clause": "3.2",
         "page": 2,
+        "boxes": [
+          {
+            "page": 2,
+            "x": 0.07437,
+            "y": 0.19643,
+            "width": 0.69589,
+            "height": 0.01603,
+            "start": 85,
+            "end": 163
+          }
+        ],
         "label": "red",
         "rules": [
           {
             "id": "R2a",
-            "name": "Rent before you move in"
+            "name": "Rent before you move in",
+            "rechecking": false
           }
         ],
         "topic": "Rent in advance",
@@ -222,15 +498,28 @@
         "id": "r6-3.5",
         "clause": "3.5",
         "page": 2,
+        "boxes": [
+          {
+            "page": 2,
+            "x": 0.07437,
+            "y": 0.41022,
+            "width": 0.72285,
+            "height": 0.01603,
+            "start": 323,
+            "end": 402
+          }
+        ],
         "label": "amber",
         "rules": [
           {
             "id": "R6",
-            "name": "How rent can go up"
+            "name": "How rent can go up",
+            "rechecking": false
           },
           {
             "id": "R1",
-            "name": "Rent review clauses"
+            "name": "Rent review clauses",
+            "rechecking": false
           }
         ],
         "topic": "Rent increase",
@@ -256,11 +545,23 @@
         "id": "r12-3.1",
         "clause": "3.1",
         "page": 2,
+        "boxes": [
+          {
+            "page": 2,
+            "x": 0.07437,
+            "y": 0.12516,
+            "width": 0.69651,
+            "height": 0.01603,
+            "start": 8,
+            "end": 84
+          }
+        ],
         "label": "green",
         "rules": [
           {
             "id": "R12",
-            "name": "Rent period"
+            "name": "Rent period",
+            "rechecking": false
           }
         ],
         "topic": "Rent period",
@@ -300,30 +601,35 @@
         {
           "id": "R2a",
           "name": "Rent before you move in",
+          "rechecking": false,
           "label": "red",
           "reason": null
         },
         {
           "id": "R9",
           "name": "Deposit limit",
+          "rechecking": false,
           "label": "red",
           "reason": null
         },
         {
           "id": "R6",
           "name": "How rent can go up",
+          "rechecking": false,
           "label": "amber",
           "reason": null
         },
         {
           "id": "R12",
           "name": "Rent period",
+          "rechecking": false,
           "label": "green",
           "reason": null
         },
         {
           "id": "R1",
           "name": "Rent review clauses",
+          "rechecking": false,
           "label": "amber",
           "reason": null
         }

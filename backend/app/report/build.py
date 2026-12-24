@@ -1,7 +1,8 @@
 """Runs the 5 rules on what was read from the clauses, and makes the report."""
 
 from collections import Counter
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
+from dataclasses import replace
 
 from app.evidence.sources import cited
 from app.models.agreement import Clause
@@ -18,6 +19,7 @@ from app.models.report import (
     RuleResult,
     Summary,
 )
+from app.models.status import RuleId
 from app.report.key_dates import deposit_protection, rent_rise
 from app.report.questions import question
 from app.report.verdict import verdict
@@ -37,15 +39,27 @@ def build_report(
     readings: Sequence[Reading],
     tenancy: Tenancy,
     explanations: Mapping[str, str] | None = None,
+    paused: Collection[RuleId] = (),
 ) -> Report:
-    """`explanations` replaces a finding's why, by finding ID. It can't change anything else."""
+    """`explanations` replaces a finding's why, by finding ID. It can't change anything else.
+
+    `paused` rules wait for a changed source to be reviewed, so they only give Check this.
+    """
     increases = [r for r in readings if isinstance(r, RentIncrease)]
     deposits = [r for r in readings if isinstance(r, DepositTerms)]
-    r1_results = [r1.check(r, tenancy) for r in increases]
-    r6_results = [r6.check(r, tenancy) for r in increases]
-    r9_results = [r9.check(deposits, tenancy)] if deposits else []
-    r2a_results = [r2a.check(r, tenancy) for r in readings if isinstance(r, UpfrontRent)]
-    r12_results = [r12.check(r, tenancy) for r in readings if isinstance(r, RentPeriod)]
+
+    def held[R: Result](rule: Rule, results: list[R]) -> list[R]:
+        return [hold(r) for r in results] if rule.id in paused else results
+
+    r1_results = held(r1.RULE, [r1.check(r, tenancy) for r in increases])
+    r6_results = held(r6.RULE, [r6.check(r, tenancy) for r in increases])
+    r9_results = held(r9.RULE, [r9.check(deposits, tenancy)] if deposits else [])
+    r2a_results = held(
+        r2a.RULE, [r2a.check(r, tenancy) for r in readings if isinstance(r, UpfrontRent)]
+    )
+    r12_results = held(
+        r12.RULE, [r12.check(r, tenancy) for r in readings if isinstance(r, RentPeriod)]
+    )
 
     cards: list[Card] = [
         *((o, (r9.RULE,)) for o in r9_results),
@@ -59,7 +73,7 @@ def build_report(
 
     by_ref = {clause.ref: clause for clause in clauses}
     findings = [
-        finding(outcome, rules, by_ref[outcome.clause], tenancy, explanations or {})
+        finding(outcome, rules, by_ref[outcome.clause], tenancy, explanations or {}, paused)
         for outcome, rules in cards
     ]
     read = {reading.clause for reading in readings}
@@ -83,18 +97,29 @@ def build_report(
         "R9": r9_results,
         "R12": r12_results,
     }
-    rules = [rule_result(rule, results[rule.id]) for rule in RULES]
+    rules = [rule_result(rule, results[rule.id], rule.id in paused) for rule in RULES]
+    questions = [f.question for f in findings if f.question]
     return Report(
         findings=findings,
         summary=Summary(
             counts=counts,
-            verdict=verdict(counts, rules, tenancy.signed),
+            verdict=verdict(counts, rules, tenancy.signed, asks=bool(questions)),
             rules=rules,
             not_checked=not_checked,
-            questions=[f.question for f in findings if f.question],
+            questions=questions,
             key_dates=key_dates(tenancy, has_deposit=bool(deposits)) if findings else [],
         ),
     )
+
+
+def hold[R: Result](result: R) -> R:
+    """A paused rule stops giving Likely not allowed and Looks fine."""
+    if isinstance(result, DoesNotApply):
+        return result
+    if result.label != "green":
+        return replace(result, label="amber")
+    todo = "Nothing to do yet. We are re-checking this rule."
+    return replace(result, label="amber", what_to_do=todo)
 
 
 def rise_cards(first: Outcome, second: Outcome) -> list[Card]:
@@ -106,13 +131,14 @@ def rise_cards(first: Outcome, second: Outcome) -> list[Card]:
     return [(second, (r6.RULE, r1.RULE))]
 
 
-def rule_result(rule: Rule, results: Sequence[Result]) -> RuleResult:
+def rule_result(rule: Rule, results: Sequence[Result], rechecking: bool) -> RuleResult:
     """The rule's most serious label, or why it doesn't apply."""
     labels: list[Label] = [r.label for r in results if isinstance(r, Outcome)]
     reasons = [r.reason for r in results if isinstance(r, DoesNotApply)]
     return RuleResult(
         id=rule.id,
         name=rule.name,
+        rechecking=rechecking,
         label=next((label for label in SEVERITY if label in labels), None),
         reason=None if labels else next(iter(reasons), "no clause found"),
     )
@@ -124,14 +150,18 @@ def finding(
     clause: Clause,
     tenancy: Tenancy,
     explanations: Mapping[str, str],
+    paused: Collection[RuleId],
 ) -> Finding:
     finding_id = f"{rules[0].id.lower()}-{clause.ref}"
     return Finding(
         id=finding_id,
         clause=clause.ref,
         page=clause.page,
+        boxes=clause.boxes,
         label=outcome.label,
-        rules=[RuleName(id=rule.id, name=rule.name) for rule in rules],
+        rules=[
+            RuleName(id=rule.id, name=rule.name, rechecking=rule.id in paused) for rule in rules
+        ],
         topic=rules[0].topic,
         title=outcome.title,
         summary=outcome.summary,

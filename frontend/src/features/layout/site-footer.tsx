@@ -7,7 +7,7 @@ const linkClass = "inline-flex min-h-11 items-center underline";
 /** Full on Home, one line everywhere else. */
 export function SiteFooter({ variant }: { variant: "full" | "line" }) {
   return (
-    <footer className="border-border border-t bg-surface py-4">
+    <footer className="border-border border-t bg-surface py-4 print:hidden">
       <div className="page-width small flex min-h-11 flex-wrap items-center justify-between gap-x-6 gap-y-1 text-text-secondary max-sm:flex-col max-sm:text-center">
         {variant === "full" && (
           <nav

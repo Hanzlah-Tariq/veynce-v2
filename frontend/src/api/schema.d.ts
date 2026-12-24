@@ -65,6 +65,26 @@ export interface components {
             /** Signed */
             signed: boolean;
         };
+        /**
+         * Box
+         * @description A piece of text on a page, as fractions of the rotated page from its top left (FR-C5).
+         */
+        Box: {
+            /** Page */
+            page: number;
+            /** X */
+            x: number;
+            /** Y */
+            y: number;
+            /** Width */
+            width: number;
+            /** Height */
+            height: number;
+            /** Start */
+            start: number;
+            /** End */
+            end: number;
+        };
         /** Clause */
         Clause: {
             /** Ref */
@@ -75,6 +95,11 @@ export interface components {
             page: number;
             /** Text */
             text: string;
+            /**
+             * Boxes
+             * @default []
+             */
+            boxes: components["schemas"]["Box"][];
         };
         /** Counts */
         Counts: {
@@ -120,6 +145,8 @@ export interface components {
             clause: string;
             /** Page */
             page: number;
+            /** Boxes */
+            boxes: components["schemas"]["Box"][];
             /**
              * Label
              * @enum {string}
@@ -212,6 +239,11 @@ export interface components {
             id: "R1" | "R2a" | "R6" | "R9" | "R12";
             /** Name */
             name: string;
+            /**
+             * Rechecking
+             * @default false
+             */
+            rechecking: boolean;
         };
         /**
          * RuleResult
@@ -225,6 +257,11 @@ export interface components {
             id: "R1" | "R2a" | "R6" | "R9" | "R12";
             /** Name */
             name: string;
+            /**
+             * Rechecking
+             * @default false
+             */
+            rechecking: boolean;
             /** Label */
             label: ("red" | "amber" | "green") | null;
             /** Reason */

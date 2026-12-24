@@ -14,7 +14,7 @@ export function ToastRegion() {
   return (
     <div
       role="status"
-      className="pointer-events-none fixed inset-x-0 bottom-24 z-(--z-toast) flex justify-center"
+      className="pointer-events-none fixed inset-x-0 bottom-24 z-(--z-toast) flex justify-center print:hidden"
     >
       {toast && (
         <p

@@ -4,15 +4,12 @@ import clsx from "clsx";
 import { ArrowRight } from "lucide-react";
 import { statusQuery } from "../../api/status";
 import { buttonClass } from "../../ui/button";
+import { longDate } from "../../ui/format";
 import { PrivacyNote } from "../../ui/privacy-note";
 import { Tag } from "../../ui/status-tag";
 import { useTitle } from "../../ui/use-title";
+import { askNewCheck } from "../layout/new-check-dialog";
 import { ExampleFinding } from "./example-finding";
-
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  dateStyle: "long",
-  timeZone: "UTC",
-});
 
 export function HomePage() {
   useTitle("Check your tenancy agreement");
@@ -22,11 +19,7 @@ export function HomePage() {
       <Hero />
       <HowItWorks />
       <section className="flex flex-wrap items-start gap-12">
-        <WhatWeCheck
-          rulesCheckedOn={
-            data && dateFormat.format(new Date(data.last_checked))
-          }
-        />
+        <WhatWeCheck rulesCheckedOn={data && longDate(data.last_checked)} />
         <YourData />
       </section>
     </div>
@@ -57,6 +50,7 @@ function Hero() {
           <Link
             to="/start/$step"
             params={{ step: "1" }}
+            onClick={askNewCheck}
             className={clsx(buttonClass("primary"), "max-sm:w-full")}
           >
             Start your check

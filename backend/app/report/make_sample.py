@@ -1,16 +1,24 @@
 """Makes the stored example report with the real rules: uv run python -m app.report.make_sample"""
 
+from collections.abc import Collection
 from datetime import date
+from pathlib import Path
 
-from app.api.samples import SAMPLES
-from app.models.agreement import Answers, Clause, Facts
+from pydantic import TypeAdapter
+
+from app.evidence.locate import locate
+from app.models.agreement import Answers, Clause, Facts, Page
 from app.models.base import Model
 from app.models.readings import AnyReading
 from app.models.report import Sample
+from app.models.status import RuleId
 from app.report.build import build_report
 from app.rules.common import Tenancy
 
+SAMPLES = Path(__file__).parents[3] / "samples"
 INPUT = SAMPLES / "example-agreement.input.json"
+PAGES = SAMPLES / "example-agreement.pages.json"
+"""What pdf.js reads from the example PDF: `pnpm make:sample` in frontend/."""
 OUTPUT = SAMPLES / "example-agreement.json"
 
 
@@ -25,17 +33,25 @@ class SampleInput(Model):
     explanations: dict[str, str]
 
 
-def make() -> str:
+def make(paused: Collection[RuleId] = ()) -> Sample:
     given = SampleInput.model_validate_json(INPUT.read_bytes())
+    pages = TypeAdapter(list[Page]).validate_json(PAGES.read_bytes())
+    clauses = [
+        clause.model_copy(update={"boxes": locate(f"{clause.ref} {clause.text}", pages)})
+        for clause in given.clauses
+    ]
     tenancy = Tenancy(facts=given.facts, signed=given.answers.signed, today=given.today)
-    sample = Sample(
-        clauses=given.clauses,
+    return Sample(
+        clauses=clauses,
         answers=given.answers,
         facts=given.facts,
-        report=build_report(given.clauses, given.readings, tenancy, given.explanations),
+        report=build_report(clauses, given.readings, tenancy, given.explanations, paused),
     )
-    return sample.model_dump_json(indent=2) + "\n"
+
+
+def stored() -> str:
+    return make().model_dump_json(indent=2) + "\n"
 
 
 if __name__ == "__main__":
-    OUTPUT.write_text(make(), encoding="utf-8")
+    OUTPUT.write_text(stored(), encoding="utf-8")

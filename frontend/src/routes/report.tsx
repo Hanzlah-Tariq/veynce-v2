@@ -1,37 +1,56 @@
-import { createRoute } from "@tanstack/react-router";
+import { createRoute, retainSearchParams } from "@tanstack/react-router";
+import { NextStepsPanel } from "../features/next-steps/next-steps-panel";
+import { FindingDetail } from "../features/report/finding-detail";
+import { FindingsList } from "../features/report/findings-list";
+import { ReportLayout, ReportPdf } from "../features/report/report-layout";
+import { useDesktop } from "../ui/use-desktop";
 import { rootRoute } from "./root";
 
 export const reportRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/report",
+  // The example uses the same screens. The address says which report it is, so a reload keeps it.
+  validateSearch: (search): { example?: true } =>
+    search.example === true ? { example: true } : {},
+  search: { middlewares: [retainSearchParams(["example"])] },
+  component: ReportLayout,
 });
 
 export const overviewRoute = createRoute({
   getParentRoute: () => reportRoute,
   path: "/",
-  component: () => <h1>Report overview</h1>,
+  component: () => <FindingsList variant="overview" />,
 });
 
 export const findingsRoute = createRoute({
   getParentRoute: () => reportRoute,
   path: "/findings",
-  component: () => <h1>Findings</h1>,
+  component: () => <FindingsList variant="full" />,
 });
 
 export const findingRoute = createRoute({
   getParentRoute: () => reportRoute,
   path: "/findings/$id",
-  component: () => <h1>Finding detail</h1>,
+  component: function Finding() {
+    return <FindingDetail id={findingRoute.useParams().id} />;
+  },
 });
 
 export const documentRoute = createRoute({
   getParentRoute: () => reportRoute,
   path: "/document",
-  component: () => <h1>Document</h1>,
+  // On desktop the PDF is always beside the findings.
+  component: function Document() {
+    return useDesktop() ? (
+      <FindingsList variant="full" />
+    ) : (
+      <ReportPdf variant="full" />
+    );
+  },
 });
 
 export const nextStepsRoute = createRoute({
   getParentRoute: () => reportRoute,
   path: "/next-steps",
-  component: () => <h1>Next steps</h1>,
+  component: NextStepsPanel,
 });

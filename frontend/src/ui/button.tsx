@@ -16,7 +16,7 @@ const looks: Record<Variant, string> = {
 /** The look of a button, also for links that are drawn as buttons. */
 export function buttonClass(variant: Variant = "primary", size: Size = "lg") {
   return clsx(
-    "inline-flex items-center justify-center gap-2 rounded-lg border-2 text-center font-semibold transition-colors ease-out",
+    "inline-flex items-center justify-center gap-2 rounded-lg border-2 text-center text-[16px]/[24px] font-semibold transition-colors ease-out",
     "not-disabled:active:translate-y-px",
     "disabled:cursor-not-allowed disabled:border-disabled-border disabled:bg-disabled-bg disabled:text-disabled-text",
     size === "lg" ? "min-h-12" : "min-h-11",
@@ -24,6 +24,10 @@ export function buttonClass(variant: Variant = "primary", size: Size = "lg") {
     looks[variant],
   );
 }
+
+/** The look of a button with only an icon. */
+export const iconButtonClass =
+  "inline-flex h-11 min-w-11 items-center justify-center rounded-lg border border-border bg-surface transition-colors ease-out hover:bg-bg-subtle";
 
 type ButtonProps = ComponentProps<"button"> & {
   variant?: Variant;

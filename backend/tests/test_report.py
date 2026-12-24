@@ -105,6 +105,19 @@ def test_likely_not_allowed(signed: bool, line: str):
     assert [f.label for f in made.findings] == ["red", "amber", "green", "green"]
 
 
+def test_a_paused_rule_that_was_fine_has_nothing_to_ask():
+    given = tenancy(deposit="1300", signed=False)
+    made = build_report(CLAUSES, readings(), given, paused=["R9"])
+
+    assert made.findings[0].label == "amber"
+    assert made.findings[0].what_to_do == "Nothing to do yet. We are re-checking this rule."
+    assert made.summary.questions == []
+    assert made.summary.verdict.line == (
+        "We are re-checking this rule. Look again before you sign."
+    )
+    assert [rule.id for rule in made.summary.rules if rule.rechecking] == ["R9"]
+
+
 def test_no_rule_applied():
     made = report([])
 

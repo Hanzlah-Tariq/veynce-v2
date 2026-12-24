@@ -2,7 +2,7 @@
 
 A free, open-source web app for private renters in England. Choose your tenancy agreement (PDF) and see which clauses are affected by the Renters' Rights Act, or ask a question in plain English. It gives information, not legal advice.
 
-The app is being built in steps. So far it has the design tokens, the shared parts, and the Home, Report a problem and Page not found screens, plus an API with the 5 rules and a full example report. The other screens are still empty, and no AI is connected yet.
+The app is being built in steps. So far it has the Home screen, the PDF viewer and the full report with its print view, shown with an example agreement at http://localhost:5173/example, plus an API with the 5 rules. The questions, the upload and Ask are still empty, and no AI is connected yet.
 
 ## Start it
 
@@ -57,13 +57,25 @@ The frontend's API types are generated from the backend. After changing an endpo
 
 The design tokens are in `frontend/src/theme/`, and the shared parts are in `frontend/src/ui/`. While the app runs, http://localhost:5173/states.html shows every shared part in every state. Add `?dark` for dark mode. This page is not part of the built app.
 
+The report's other states open with `?state=`, for example http://localhost:5173/report?state=fine. The names are `critical`, `critical-signed`, `warning`, `fine`, `fine-signed`, `some`, `none`, `guidance`, `guidance-fine`, `failures`, `stale` and `reloaded`. The real rules make them, and they are not part of the built app either. After changing a rule, remake them from `backend/`:
+
+```bash
+uv run python -m tests.test_report_states
+```
+
 The contact address for "Contact" and "Email us" is set in `frontend/src/features/layout/contact.ts`. It is empty for now, so the email opens with no recipient.
 
 ## The rules and the example report
 
 Each rule is one file in `backend/app/rules/`, and its test cases come from [the rule specs](docs/rule-specs.md). The official paragraphs they cite are in `sources/approved/`, under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 
-`samples/example-agreement.input.json` holds the example agreement. The rules turn it into `samples/example-agreement.json`, which the API serves at http://localhost:8000/api/samples/example-agreement. After changing a rule or the example, remake it from `backend/`:
+`samples/example-agreement.input.json` holds the example agreement. After changing its clauses, make its PDF again from `frontend/`. This also saves where each word is, in `samples/example-agreement.pages.json`:
+
+```bash
+pnpm make:sample
+```
+
+The rules turn both into `samples/example-agreement.json`, which the API serves at http://localhost:8000/api/samples/example-agreement. After changing a rule or the example, remake it from `backend/`:
 
 ```bash
 uv run python -m app.report.make_sample

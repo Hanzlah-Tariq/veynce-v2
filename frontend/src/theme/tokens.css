@@ -118,73 +118,76 @@
   --shadow-paper: 0 1px 3px rgba(24, 48, 92, 0.12);
 }
 
-.dark {
-  /* Logo, main button, links, selected cards */
-  --color-brand: #d3dff6;
-  --color-brand-hover: #b4c7ec;
-  --color-brand-tint: #1d2a42;
-  --color-on-brand: #0c1424;
+/* Paper always uses the light values. */
+@media not print {
+  .dark {
+    /* Logo, main button, links, selected cards */
+    --color-brand: #d3dff6;
+    --color-brand-hover: #b4c7ec;
+    --color-brand-tint: #1d2a42;
+    --color-on-brand: #0c1424;
 
-  /* Page, cards, quiet areas */
-  --color-bg: #0b111c;
-  --color-surface: #121a29;
-  --color-bg-subtle: #1a2436;
+    /* Page, cards, quiet areas */
+    --color-bg: #0b111c;
+    --color-surface: #121a29;
+    --color-bg-subtle: #1a2436;
 
-  /* Headings, body, hints, placeholders */
-  --color-heading: #eef2fa;
-  --color-text: #eef2fa;
-  --color-text-secondary: #b3becf;
-  --color-text-muted: #8d99ae;
+    /* Headings, body, hints, placeholders */
+    --color-heading: #eef2fa;
+    --color-text: #eef2fa;
+    --color-text-secondary: #b3becf;
+    --color-text-muted: #8d99ae;
 
-  /* Dividers, input borders */
-  --color-border: #28354b;
-  --color-border-input: #7f8ba1;
+    /* Dividers, input borders */
+    --color-border: #28354b;
+    --color-border-input: #7f8ba1;
 
-  /* Keyboard focus ring */
-  --color-focus: #9db8ff;
-  --color-focus-inner: #0b111c;
+    /* Keyboard focus ring */
+    --color-focus: #9db8ff;
+    --color-focus-inner: #0b111c;
 
-  /* Errors and “Likely not allowed” */
-  --color-status-critical: #fda29b;
-  --color-status-critical-bg: #3a1714;
-  --color-status-critical-line: #7a2e27;
-  --color-on-critical: #0c1424;
+    /* Errors and “Likely not allowed” */
+    --color-status-critical: #fda29b;
+    --color-status-critical-bg: #3a1714;
+    --color-status-critical-line: #7a2e27;
+    --color-on-critical: #0c1424;
 
-  /* Warnings and “Check this” */
-  --color-status-warning: #fec84b;
-  --color-status-warning-bg: #3a2a0b;
-  --color-status-warning-line: #7a5a12;
-  --color-on-warning: #0c1424;
+    /* Warnings and “Check this” */
+    --color-status-warning: #fec84b;
+    --color-status-warning-bg: #3a2a0b;
+    --color-status-warning-line: #7a5a12;
+    --color-on-warning: #0c1424;
 
-  /* “Looks fine” */
-  --color-status-success: #a3d977;
-  --color-status-success-bg: #17290f;
-  --color-status-success-line: #3e6b22;
-  --color-on-success: #0c1424;
+    /* “Looks fine” */
+    --color-status-success: #a3d977;
+    --color-status-success-bg: #17290f;
+    --color-status-success-line: #3e6b22;
+    --color-on-success: #0c1424;
 
-  /* “Not checked” */
-  --color-status-none: #cfd4dd;
-  --color-status-none-bg: #282d36;
-  --color-status-none-line: #434a56;
-  --color-on-none: #0c1424;
+    /* “Not checked” */
+    --color-status-none: #cfd4dd;
+    --color-status-none-bg: #282d36;
+    --color-status-none-line: #434a56;
+    --color-on-none: #0c1424;
 
-  /* Disabled controls */
-  --color-disabled-bg: #1a2436;
-  --color-disabled-text: #8d99ae;
-  --color-disabled-border: #434a56;
+    /* Disabled controls */
+    --color-disabled-bg: #1a2436;
+    --color-disabled-text: #8d99ae;
+    --color-disabled-border: #434a56;
 
-  /* Behind dialogs and sheets */
-  --color-scrim: rgba(0, 0, 0, 0.7);
+    /* Behind dialogs and sheets */
+    --color-scrim: rgba(0, 0, 0, 0.7);
 
-  /* Privacy panels and the drop zone border, nothing else */
-  --color-secure-bg: #17243c;
-  --color-secure-line: #34486d;
-  --color-secure-edge: #6f86b5;
+    /* Privacy panels and the drop zone border, nothing else */
+    --color-secure-bg: #17243c;
+    --color-secure-line: #34486d;
+    --color-secure-edge: #6f86b5;
 
-  /* The PDF page: white in both modes */
-  --color-paper-frame: #28354b;
+    /* The PDF page: white in both modes */
+    --color-paper-frame: #28354b;
 
-  /* Depth */
-  --shadow-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-elevation-2: 0 4px 12px rgba(0, 0, 0, 0.5);
+    /* Depth */
+    --shadow-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-elevation-2: 0 4px 12px rgba(0, 0, 0, 0.5);
+  }
 }

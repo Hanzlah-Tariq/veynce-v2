@@ -3,7 +3,7 @@
 from datetime import date
 from typing import Literal
 
-from app.models.agreement import Answers, Clause, Facts
+from app.models.agreement import Answers, Box, Clause, Facts
 from app.models.base import Model
 from app.models.status import RuleId
 
@@ -13,6 +13,8 @@ Label = Literal["red", "amber", "green"]
 class RuleName(Model):
     id: RuleId
     name: str
+    rechecking: bool = False
+    """Paused, because its official source changed (FR-F2)."""
 
 
 class NumberRow(Model):
@@ -34,6 +36,7 @@ class Finding(Model):
     id: str
     clause: str
     page: int
+    boxes: list[Box]
     label: Label
     rules: list[RuleName]
     """The rule that set the label comes first. R1 and R6 can share a finding."""

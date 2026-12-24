@@ -3,8 +3,12 @@ import { Link, useLocation } from "@tanstack/react-router";
 import clsx from "clsx";
 import { Menu } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useCheck } from "../../stores/check";
+import { useUi } from "../../stores/ui";
+import { iconButtonClass } from "../../ui/button";
 import { Logo } from "./logo";
-import { iconButtonClass, ThemeToggle } from "./theme-toggle";
+import { askNewCheck } from "./new-check-dialog";
+import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -15,7 +19,7 @@ export function SiteHeader() {
     <header
       ref={header}
       className={clsx(
-        "sticky top-0 z-(--z-header) border-border border-b bg-surface transition-transform duration-300 ease-out short:static",
+        "sticky top-0 z-(--z-header) border-border border-b bg-surface transition-transform duration-300 ease-out short:static print:hidden",
         hidden && "-translate-y-full",
       )}
     >
@@ -66,13 +70,23 @@ function NavLinks({
   const checking = useLocation({
     select: ({ pathname }) => /^\/(start|check)\//.test(pathname),
   });
+  const hasReport = useCheck((state) => state.report !== null);
+  const showReport = useLocation({
+    // After a reload the report is gone, but its screen still has the link.
+    select: ({ pathname, search }) =>
+      !search.example &&
+      (hasReport || pathname.startsWith("/report/") || pathname === "/report"),
+  });
   return (
     <div className={className}>
       <Link
         to="/start/$step"
         params={{ step: "1" }}
         aria-current={checking ? "page" : undefined}
-        onClick={onNavigate}
+        onClick={(event) => {
+          askNewCheck(event);
+          if (!event.defaultPrevented) onNavigate?.();
+        }}
         className={linkClass}
       >
         Check an agreement
@@ -80,15 +94,22 @@ function NavLinks({
       <Link to="/ask" onClick={onNavigate} className={linkClass}>
         Ask a question
       </Link>
+      {showReport && (
+        <Link to="/report" onClick={onNavigate} className={linkClass}>
+          Your report
+        </Link>
+      )}
     </div>
   );
 }
 
 /** Below 1024 px the header hides on scroll down, and comes back on scroll up or when focus enters it. */
 function useHiddenOnScroll(header: React.RefObject<HTMLElement | null>) {
-  const [hidden, setHidden] = useState(false);
+  const hidden = useUi((state) => state.headerHidden);
 
   useEffect(() => {
+    const setHidden = (headerHidden: boolean) =>
+      useUi.setState({ headerHidden });
     const small = matchMedia("(max-width: 1023px) and (min-height: 501px)");
     let lastY = window.scrollY;
     const onScroll = () => {

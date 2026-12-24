@@ -72,6 +72,6 @@ TEMPLATES: dict[str, tuple[str, str]] = {
 
 
 def question(outcome: Outcome, signed: bool) -> str | None:
-    if outcome.label == "green":
+    if outcome.case.endswith("_ok"):  # also when its rule is paused and it shows Check this
         return None
     return TEMPLATES[outcome.case][signed].format(clause=outcome.clause, **outcome.values)

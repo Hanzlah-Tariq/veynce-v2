@@ -51,6 +51,7 @@ The full lists are in the SRS (Tech stack) and the high-level design (Components
 | Types | `backend/` | `uv run pyright` |
 | Tests | `backend/` | `uv run pytest` |
 | Remake the example report | `backend/` | `uv run python -m app.report.make_sample` (after changing a rule or the example) |
+| Remake the report states for the tests | `backend/` | `uv run python -m tests.test_report_states` (after changing a rule or the example) |
 | Install packages | `frontend/` | `pnpm install` |
 | Lint and format check | `frontend/` | `pnpm lint` |
 | Fix lint and format | `frontend/` | `pnpm format` |
@@ -58,6 +59,7 @@ The full lists are in the SRS (Tech stack) and the high-level design (Components
 | Tests | `frontend/` | `pnpm test` |
 | Browser and accessibility tests | `frontend/` | `pnpm e2e` (once before: `pnpm exec playwright install chromium`) |
 | Build | `frontend/` | `pnpm build` |
+| Remake the example PDF | `frontend/` | `pnpm make:sample` (after changing the example's clauses, before remaking the example report) |
 | Generate the API types | `frontend/` | `pnpm gen:api` (after any endpoint or model change) |
 | Check the API types are current | `frontend/` | `pnpm check:api` |
 

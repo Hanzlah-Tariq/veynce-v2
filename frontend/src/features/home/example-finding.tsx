@@ -10,7 +10,7 @@ export function ExampleFinding() {
           <b className="font-semibold text-text">Example</b> ·
           example-agreement.pdf
         </span>
-        <span className="tabular-nums">Page 3 of 9</span>
+        <span className="tabular-nums">Page 3 of 4</span>
       </figcaption>
 
       <div className="m-5 rounded-sm bg-paper px-8 pt-6 pb-4 font-serif text-[15px]/[25px] text-paper-text shadow-paper max-sm:m-3">

@@ -7,7 +7,8 @@ def one_or_many(n: int, one: str, many: str) -> str:
     return one if n == 1 else many
 
 
-def verdict(counts: Counts, rules: list[RuleResult], signed: bool) -> Verdict:
+def verdict(counts: Counts, rules: list[RuleResult], signed: bool, asks: bool = True) -> Verdict:
+    """`asks` is False when no finding has a question for the landlord."""
     red, amber = counts.red, counts.amber
     it = one_or_many(red or amber, "it", "them")
     if red:
@@ -23,13 +24,17 @@ def verdict(counts: Counts, rules: list[RuleResult], signed: bool) -> Verdict:
         return Verdict(key="critical", title=f"{red} {title} likely not allowed", line=line)
     if amber:
         title = one_or_many(amber, "thing in this agreement needs", "things in this agreement need")
-        return Verdict(
-            key="warning",
-            title=f"{amber} {title} checking",
-            line=f"Ask your landlord about {it}. Your next steps say what to ask."
-            if signed
-            else f"Ask your landlord about {it} before you sign.",
-        )
+        if not asks:
+            paused = sum(rule.rechecking for rule in rules)
+            line = (
+                f"We are re-checking {one_or_many(paused, 'this rule', 'these rules')}. "
+                f"Look again {'later' if signed else 'before you sign'}."
+            )
+        elif signed:
+            line = f"Ask your landlord about {it}. Your next steps say what to ask."
+        else:
+            line = f"Ask your landlord about {it} before you sign."
+        return Verdict(key="warning", title=f"{amber} {title} checking", line=line)
 
     applied = sum(rule.label is not None for rule in rules)
     if applied:

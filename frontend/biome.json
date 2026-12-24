@@ -1,7 +1,14 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "files": {
-    "includes": ["**", "!dist", "!openapi.json", "!src/api/schema.d.ts"]
+    "includes": [
+      "**",
+      "!dist",
+      "!openapi.json",
+      "!src/api/schema.d.ts",
+      "!**/report-states.json",
+      "!test-results"
+    ]
   },
   "formatter": { "indentStyle": "space" },
   "css": { "parser": { "tailwindDirectives": true } }

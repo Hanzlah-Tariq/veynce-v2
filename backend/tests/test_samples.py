@@ -1,7 +1,9 @@
 import httpx
 import pytest
 
-from app.report.make_sample import INPUT, OUTPUT, SampleInput, make
+from app.api import samples
+from app.models.status import Status
+from app.report.make_sample import INPUT, OUTPUT, SampleInput, make, stored
 
 pytestmark = pytest.mark.anyio
 
@@ -29,9 +31,34 @@ async def test_only_known_samples_are_served(client: httpx.AsyncClient):
 
 
 def test_the_stored_report_is_what_the_rules_make():
-    assert OUTPUT.read_text(encoding="utf-8") == make(), (
+    assert OUTPUT.read_text(encoding="utf-8") == stored(), (
         "Run: uv run python -m app.report.make_sample"
     )
+
+
+def test_every_clause_has_its_place_in_the_pdf():
+    for clause in make().clauses:
+        assert clause.boxes, f"{clause.ref} isn't in the PDF. Run: pnpm make:sample"
+        assert {box.page for box in clause.boxes} == {clause.page}
+
+
+async def test_a_paused_rule_only_says_check_this(
+    client: httpx.AsyncClient, monkeypatch: pytest.MonkeyPatch
+):
+    now = Status.model_validate({"last_checked": "2026-12-23", "paused_rules": ["R9"]})
+    monkeypatch.setattr(samples, "get_status", lambda: now)
+    report = (await client.get("/api/samples/example-agreement")).json()["report"]
+
+    assert [(f["id"], f["label"]) for f in report["findings"]][:3] == [
+        ("r2a-3.2", "red"),
+        ("r9-4.1", "amber"),
+        ("r6-3.5", "amber"),
+    ]
+    assert report["findings"][1]["rules"] == [
+        {"id": "R9", "name": "Deposit limit", "rechecking": True}
+    ]
+    assert report["summary"]["counts"]["red"] == 1
+    assert len(report["summary"]["questions"]) == 3
 
 
 def test_the_readings_quote_their_clause():

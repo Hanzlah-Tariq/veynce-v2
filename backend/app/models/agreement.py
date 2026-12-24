@@ -42,8 +42,34 @@ class Facts(Model):
     last_rise: LastRise | Literal["none", "not_sure"] = "none"
 
 
+class Box(Model):
+    """A piece of text on a page, as fractions of the rotated page from its top left (FR-C5)."""
+
+    page: int
+    x: float
+    y: float
+    width: float
+    height: float
+    start: int
+    end: int
+    """The part of the page's text it covers."""
+
+
+class Page(Model):
+    """What pdf.js reads from one page in the browser. Pages are numbered from 1."""
+
+    number: int
+    width: float
+    height: float
+    rotation: int
+    text: str
+    boxes: list[Box]
+
+
 class Clause(Model):
     ref: str
     topic: str
     page: int
     text: str
+    boxes: list[Box] = []
+    """One for each line, on each page it runs over."""

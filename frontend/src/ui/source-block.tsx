@@ -7,7 +7,8 @@ type SourceBlockProps = {
   title: string;
   url: string;
   host: string;
-  checkedOn: string;
+  /** Nothing until the date is known. */
+  checkedOn?: string;
 };
 
 /** Words from the law or official guidance, with the link to check them. */
@@ -28,11 +29,12 @@ export function SourceBlock({
       <blockquote className="font-serif text-[16px]/[26px]">
         “{quote}”
       </blockquote>
-      <TextLink href={url} className="small hit-44">
+      <TextLink href={url} className="small hit-44" newTab>
         {title}
       </TextLink>
       <p className="caption">
-        {host} · checked on {checkedOn}
+        {host}
+        {checkedOn && ` · checked on ${checkedOn}`}
       </p>
     </section>
   );

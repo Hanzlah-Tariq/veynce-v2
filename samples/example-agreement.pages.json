@@ -1,0 +1,353 @@
+[
+  {
+    "number": 1,
+    "width": 594.95996,
+    "height": 841.91998,
+    "rotation": 0,
+    "text": "Assured Periodic Tenancy Agreement\nThis agreement is dated 12 December 2026 and is made between the Landlord and the Tenant\nnamed below.\n1.1 The tenancy begins on 1 February 2027 and continues from month to month.\n1.2 The property is the dwelling at Flat 2, 14 Sample Street, Exampleton, VX1 2AB.",
+    "boxes": [
+      {
+        "page": 1,
+        "x": 0.07437,
+        "y": 0.05648,
+        "width": 0.39493,
+        "height": 0.01514,
+        "start": 0,
+        "end": 34
+      },
+      {
+        "page": 1,
+        "x": 0.07437,
+        "y": 0.12516,
+        "width": 0.8505,
+        "height": 0.01603,
+        "start": 35,
+        "end": 123
+      },
+      {
+        "page": 1,
+        "x": 0.07437,
+        "y": 0.15188,
+        "width": 0.12581,
+        "height": 0.01603,
+        "start": 124,
+        "end": 136
+      },
+      {
+        "page": 1,
+        "x": 0.07437,
+        "y": 0.22315,
+        "width": 0.73124,
+        "height": 0.01603,
+        "start": 137,
+        "end": 213
+      },
+      {
+        "page": 1,
+        "x": 0.07437,
+        "y": 0.29442,
+        "width": 0.7674,
+        "height": 0.01603,
+        "start": 214,
+        "end": 296
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "width": 594.95996,
+    "height": 841.91998,
+    "rotation": 0,
+    "text": "3. Rent\n3.1 The rent is £1,200 per calendar month, payable on the 1st of each month.\n3.2 On signing, the Tenant shall pay £2,400, being the first two months’ rent.\n3.3 Rent shall be paid by standing order to the account notified by the Landlord.\n3.4 The rent includes water charges but not council tax, gas or electricity.\n3.5 The Landlord may increase the rent annually by giving notice to the Tenant.\n3.6 If rent is more than 14 days late, interest is payable at 3% above the Bank of England\nbase rate.",
+    "boxes": [
+      {
+        "page": 2,
+        "x": 0.07437,
+        "y": 0.05648,
+        "width": 0.07273,
+        "height": 0.01514,
+        "start": 0,
+        "end": 7
+      },
+      {
+        "page": 2,
+        "x": 0.07437,
+        "y": 0.12516,
+        "width": 0.69651,
+        "height": 0.01603,
+        "start": 8,
+        "end": 84
+      },
+      {
+        "page": 2,
+        "x": 0.07437,
+        "y": 0.19643,
+        "width": 0.4902,
+        "height": 0.01603,
+        "start": 85,
+        "end": 139
+      },
+      {
+        "page": 2,
+        "x": 0.57024,
+        "y": 0.19643,
+        "width": 0.01262,
+        "height": 0.01603,
+        "start": 140,
+        "end": 142
+      },
+      {
+        "page": 2,
+        "x": 0.58286,
+        "y": 0.19643,
+        "width": 0.1874,
+        "height": 0.01603,
+        "start": 142,
+        "end": 163
+      },
+      {
+        "page": 2,
+        "x": 0.07437,
+        "y": 0.26769,
+        "width": 0.53563,
+        "height": 0.01603,
+        "start": 164,
+        "end": 224
+      },
+      {
+        "page": 2,
+        "x": 0.61001,
+        "y": 0.26769,
+        "width": 0.01262,
+        "height": 0.01603,
+        "start": 224,
+        "end": 226
+      },
+      {
+        "page": 2,
+        "x": 0.62263,
+        "y": 0.26769,
+        "width": 0.17769,
+        "height": 0.01603,
+        "start": 226,
+        "end": 245
+      },
+      {
+        "page": 2,
+        "x": 0.07437,
+        "y": 0.33896,
+        "width": 0.66371,
+        "height": 0.01603,
+        "start": 246,
+        "end": 322
+      },
+      {
+        "page": 2,
+        "x": 0.07437,
+        "y": 0.41022,
+        "width": 0.72285,
+        "height": 0.01603,
+        "start": 323,
+        "end": 402
+      },
+      {
+        "page": 2,
+        "x": 0.07437,
+        "y": 0.48149,
+        "width": 0.8078,
+        "height": 0.01603,
+        "start": 403,
+        "end": 493
+      },
+      {
+        "page": 2,
+        "x": 0.07437,
+        "y": 0.50821,
+        "width": 0.08567,
+        "height": 0.01603,
+        "start": 494,
+        "end": 504
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "width": 594.95996,
+    "height": 841.91998,
+    "rotation": 0,
+    "text": "4. Deposit\n4.1 The Tenant shall pay a deposit of £1,500 (one thousand five hundred pounds) on or before\nthe signing of this Agreement.\n4.2 The Landlord will protect the deposit with an authorised tenancy deposit scheme and give\nthe Tenant the prescribed information within 30 days of receiving it.\n4.3 At the end of the tenancy the deposit will be returned, less any amounts agreed between\nthe parties or decided by the scheme.\n5. Use of the property\n5.1 The Tenant shall use the property as a private home only.\n5.2 The Tenant shall not keep any pet without the Landlord’s written consent.",
+    "boxes": [
+      {
+        "page": 3,
+        "x": 0.07437,
+        "y": 0.05648,
+        "width": 0.10591,
+        "height": 0.01514,
+        "start": 0,
+        "end": 10
+      },
+      {
+        "page": 3,
+        "x": 0.07437,
+        "y": 0.12516,
+        "width": 0.53577,
+        "height": 0.01603,
+        "start": 11,
+        "end": 69
+      },
+      {
+        "page": 3,
+        "x": 0.61581,
+        "y": 0.12516,
+        "width": 0.01262,
+        "height": 0.01603,
+        "start": 70,
+        "end": 72
+      },
+      {
+        "page": 3,
+        "x": 0.62843,
+        "y": 0.12516,
+        "width": 0.29678,
+        "height": 0.01603,
+        "start": 72,
+        "end": 103
+      },
+      {
+        "page": 3,
+        "x": 0.07437,
+        "y": 0.15188,
+        "width": 0.27415,
+        "height": 0.01603,
+        "start": 104,
+        "end": 134
+      },
+      {
+        "page": 3,
+        "x": 0.07437,
+        "y": 0.22315,
+        "width": 0.84963,
+        "height": 0.01603,
+        "start": 135,
+        "end": 227
+      },
+      {
+        "page": 3,
+        "x": 0.07437,
+        "y": 0.24988,
+        "width": 0.61867,
+        "height": 0.01603,
+        "start": 228,
+        "end": 297
+      },
+      {
+        "page": 3,
+        "x": 0.07437,
+        "y": 0.32114,
+        "width": 0.82923,
+        "height": 0.01603,
+        "start": 298,
+        "end": 389
+      },
+      {
+        "page": 3,
+        "x": 0.07437,
+        "y": 0.34787,
+        "width": 0.33582,
+        "height": 0.01603,
+        "start": 390,
+        "end": 427
+      },
+      {
+        "page": 3,
+        "x": 0.07437,
+        "y": 0.41637,
+        "width": 0.22728,
+        "height": 0.01514,
+        "start": 428,
+        "end": 450
+      },
+      {
+        "page": 3,
+        "x": 0.07437,
+        "y": 0.48505,
+        "width": 0.55127,
+        "height": 0.01603,
+        "start": 451,
+        "end": 512
+      },
+      {
+        "page": 3,
+        "x": 0.07437,
+        "y": 0.55632,
+        "width": 0.70212,
+        "height": 0.01603,
+        "start": 513,
+        "end": 590
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "width": 594.95996,
+    "height": 841.91998,
+    "rotation": 0,
+    "text": "5.3 The Tenant shall tell the Landlord promptly about any repair the property needs.\n5.4 The Tenant shall keep the garden tidy.\n5.5 The Tenant may have guests to stay for short visits.\n5.6 The Tenant shall return all keys to the Landlord at the end of the tenancy.\n5.7 The inventory attached to this Agreement lists the contents of the property and their\ncondition.",
+    "boxes": [
+      {
+        "page": 4,
+        "x": 0.07437,
+        "y": 0.05924,
+        "width": 0.76193,
+        "height": 0.01603,
+        "start": 0,
+        "end": 84
+      },
+      {
+        "page": 4,
+        "x": 0.07437,
+        "y": 0.13051,
+        "width": 0.37861,
+        "height": 0.01603,
+        "start": 85,
+        "end": 127
+      },
+      {
+        "page": 4,
+        "x": 0.07437,
+        "y": 0.20177,
+        "width": 0.49924,
+        "height": 0.01603,
+        "start": 128,
+        "end": 184
+      },
+      {
+        "page": 4,
+        "x": 0.07437,
+        "y": 0.27304,
+        "width": 0.69743,
+        "height": 0.01603,
+        "start": 185,
+        "end": 264
+      },
+      {
+        "page": 4,
+        "x": 0.07437,
+        "y": 0.3443,
+        "width": 0.79294,
+        "height": 0.01603,
+        "start": 265,
+        "end": 354
+      },
+      {
+        "page": 4,
+        "x": 0.07437,
+        "y": 0.37103,
+        "width": 0.09138,
+        "height": 0.01603,
+        "start": 355,
+        "end": 365
+      }
+    ]
+  }
+]

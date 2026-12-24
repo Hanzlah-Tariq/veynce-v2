@@ -1,9 +1,7 @@
 import { Switch } from "@base-ui/react/switch";
 import { Moon, Sun } from "lucide-react";
 import { toggleTheme, useUi } from "../../stores/ui";
-
-export const iconButtonClass =
-  "inline-flex h-11 min-w-11 items-center justify-center rounded-lg border border-border bg-surface transition-colors ease-out hover:bg-bg-subtle";
+import { iconButtonClass } from "../../ui/button";
 
 /** An icon button in the header, a switch in the phone menu. */
 export function ThemeToggle({ variant }: { variant: "icon" | "switch" }) {

@@ -6,7 +6,17 @@ import {
 } from "@tanstack/react-router";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import sample from "../../samples/example-agreement.json";
 import { routeTree } from "./router";
+
+vi.mock("./features/pdf/open-pdf", () => ({
+  openPdf: async (name: string) => ({ name, pdf: {}, pages: [] }),
+}));
+
+class IdleObserver {
+  observe() {}
+  disconnect() {}
+}
 
 function open(path: string) {
   const router = createRouter({
@@ -25,10 +35,17 @@ beforeEach(() => {
   vi.stubGlobal("matchMedia", () => new EventTarget());
   vi.stubGlobal(
     "fetch",
-    vi.fn(async () =>
-      Response.json({ last_checked: "2026-01-02", paused_rules: [] }),
+    vi.fn(async (request: Request) =>
+      Response.json(
+        request.url.includes("/api/samples/")
+          ? sample
+          : { last_checked: "2026-01-02", paused_rules: [] },
+      ),
     ),
   );
+  vi.stubGlobal("ResizeObserver", IdleObserver);
+  vi.stubGlobal("IntersectionObserver", IdleObserver);
+  Element.prototype.scrollIntoView = vi.fn();
 });
 
 afterEach(() => {
@@ -46,11 +63,14 @@ test.each([
   ["/check/facts/5", "Fact question"],
   ["/check/answers", "Check your answers"],
   ["/check/running", "Checking"],
-  ["/report", "Report overview"],
-  ["/report/findings", "Findings"],
-  ["/report/findings/r1", "Finding detail"],
-  ["/report/document", "Document"],
-  ["/report/next-steps", "Next steps"],
+  // With no report and no answers, it starts at the first question.
+  ["/report", "Eligibility question"],
+  ["/report/findings", "Eligibility question"],
+  ["/report?example=true", "Example report"],
+  ["/report/findings?example=true", "Example report"],
+  ["/report/findings/r9-4.1?example=true", "Example report"],
+  ["/report/document?example=true", "Example report"],
+  ["/report/next-steps?example=true", "Example report"],
   ["/ask", "Ask a question"],
   ["/example", "Example report"],
   ["/report-a-problem", "Report a problem"],
@@ -60,9 +80,9 @@ test.each([
   ["/nothing", "Page not found"],
 ])("%s shows %s", async (path, heading) => {
   open(path);
-  expect(
-    await screen.findByRole("heading", { level: 1, name: heading }),
-  ).toBeTruthy();
+  // The report has a second one, for paper.
+  const [title] = await screen.findAllByRole("heading", { level: 1 });
+  expect(title?.textContent).toBe(heading);
 });
 
 test("Home shows the date from /api/status", async () => {

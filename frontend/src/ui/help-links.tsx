@@ -34,13 +34,20 @@ export function HelpLinks({ items, layout }: HelpLinksProps) {
         <li key={href}>
           <a
             href={href}
+            // The grid is on the report, which is only in memory.
+            target={layout === "grid" ? "_blank" : undefined}
             className={clsx(
               "flex h-full justify-between gap-4 rounded-xl border border-border bg-surface",
               layout === "cards" ? "items-center px-6 py-5" : "px-5 py-4",
             )}
           >
             <span className="flex flex-col gap-1">
-              <span className="font-semibold">{name}</span>
+              <span className="font-semibold">
+                {name}
+                {layout === "grid" && (
+                  <span className="sr-only"> (opens in a new tab)</span>
+                )}
+              </span>
               {description && (
                 <span className="small text-text-secondary">{description}</span>
               )}
