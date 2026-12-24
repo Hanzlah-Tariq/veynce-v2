@@ -1,0 +1,8 @@
+# The API image needs only these
+*
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/app
+!sources
+!samples
+**/__pycache__

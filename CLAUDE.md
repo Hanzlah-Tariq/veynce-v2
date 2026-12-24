@@ -39,6 +39,26 @@ The 5 documents in `docs/` and the navy design canvas are the only source of tru
 
 The full lists are in the SRS (Tech stack) and the high-level design (Components and Python libraries). Add a library only when the current step needs it, and only from those lists. Don't use anything the SRS lists as "Removed".
 
+## Commands
+
+| Task | Run in | Command |
+|---|---|---|
+| Start everything | repo root | `docker compose up` (add `--build` after changing Python packages) |
+| Stop everything | repo root | `docker compose down` |
+| Install packages | `backend/` | `uv sync` |
+| Lint and format check | `backend/` | `uv run ruff check . && uv run ruff format --check .` |
+| Fix lint and format | `backend/` | `uv run ruff check --fix . && uv run ruff format .` |
+| Types | `backend/` | `uv run pyright` |
+| Tests | `backend/` | `uv run pytest` |
+| Install packages | `frontend/` | `pnpm install` |
+| Lint and format check | `frontend/` | `pnpm lint` |
+| Fix lint and format | `frontend/` | `pnpm format` |
+| Types | `frontend/` | `pnpm typecheck` |
+| Tests | `frontend/` | `pnpm test` |
+| Build | `frontend/` | `pnpm build` |
+| Generate the API types | `frontend/` | `pnpm gen:api` (after any endpoint or model change) |
+| Check the API types are current | `frontend/` | `pnpm check:api` |
+
 ## Folders
 
 ```text
